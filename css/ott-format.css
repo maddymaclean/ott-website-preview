@@ -207,6 +207,16 @@ main:focus { outline: none; }
 .dd__card .pill:hover { background: var(--grey); }
 .dd__card :focus-visible { outline-color: #fff; }
 .nav__item--end > .dd { left: auto; right: 0; }
+/* Desktop panels: white links half + green card half, same width, card fills the full right side (Dec 22, 2026) */
+@media (min-width: 1180px) {
+  .dd { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+  .nav__item.is-open > .dd, .nav__item:focus-within > .dd { display: grid; }
+  .dd__side { display: flex; gap: 16px; }
+  .nav__item--company > .dd, .nav__item[data-nav="insights"] > .dd { left: 50%; transform: translateX(-50%); }   /* wide 2-group panel: center it so it never runs off screen */
+  .dd__card { align-self: stretch; justify-content: center; width: auto; margin: -14px -14px -14px 0; padding: 24px 28px;
+    border-radius: 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0; }
+}
+@media (hover: hover) and (min-width: 1180px) { .nav__item:hover > .dd { display: grid; } }
 
 .header-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .header-actions .text-link { padding: 0 10px; height: 40px; display: inline-flex; align-items: center; color: var(--ink); font-size: 15px;
