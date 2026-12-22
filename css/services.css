@@ -8,7 +8,7 @@
    menu bar (.hero--with-bar + .jump-bar, ott-format.css). The Service lineup panel and the show-on-scroll jump bar were removed
    Dec 3, 2026 (Maddy), so this sheet has no hero or jump-bar rules. ---------- */
 
-/* ---------- International: a crisp status panel (available today / coming late 2026) ---------- */
+/* ---------- International: a crisp status panel (coming soon) ---------- */
 .intl { width: 100%; }
 .intl .panel__head { max-width: none; }   /* the head row runs full width */
 .intl__row { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-small); padding: 20px; }
@@ -68,3 +68,14 @@
   .xc-facts__list, .xc-row--nophoto .xc-facts__list { grid-template-columns: 1fr; }
   .xc-facts__list li, .xc-row--nophoto .xc-facts__list li { padding: var(--s-2) 0; }
 }
+
+/* Dec 22, 2026 (Adam's review): facts boxes without a figure (LTL, Brokerage, Life Sciences; figures out until Sal confirms
+   them) run the list across the full box; no-photo rows that flip put the facts box on the left (Hazmat). */
+.xc-facts--nofig { grid-template-columns: minmax(0, 1fr); }
+.xc-row--nophoto.is-flip .xc-facts { grid-column: 1; }
+@media (max-width: 960px) { .xc-row--nophoto.is-flip .xc-facts { grid-column: 1; grid-row: auto; } }
+.xc-facts--nofig .xc-facts__list li:first-child { border-left: 0; padding-left: 0; }
+@media (max-width: 960px) { .xc-facts--nofig .xc-facts__list li:first-child { border-left: 0; padding-left: 0; } }
+/* an odd last point in a 2-column list runs the full width (no empty cell beside it; Hazmat has 3) */
+.xc-row--nophoto .xc-facts__list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 960px) { .xc-facts__list li:last-child:nth-child(odd) { grid-column: 1 / -1; } }

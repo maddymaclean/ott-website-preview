@@ -65,3 +65,23 @@
   .numbers dl > div:nth-last-child(-n + 2) { padding-bottom: 0; border-bottom: 0; }
 }
 @media (max-width: 480px) { .numbers dt { font-size: 34px; } }
+
+/* Three figures (Dec 22, 2026, Adam's review: five unproven figures removed until Sal confirms them; list on Maddy's Desktop).
+   One row of three at 600px and up; one column with rules between rows on small phones. Restore the 4 x 2 rules above by
+   dropping .numbers--three when the full set comes back. */
+.numbers--three dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.numbers--three dl > div, .numbers--three dl > div:nth-child(n) { padding: 0 var(--s-6); border-bottom: 0; border-left: 1px solid var(--line); }
+.numbers--three dl > div:first-child { padding-left: 0; border-left: 0; }
+.numbers--three dl > div:last-child { padding-right: 0; }
+@media (max-width: 899px) {
+  .numbers--three dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .numbers--three dl > div, .numbers--three dl > div:nth-child(n) { padding: 0 var(--s-4); border-bottom: 0; border-left: 1px solid var(--line); }
+  .numbers--three dl > div:first-child { padding-left: 0; border-left: 0; }
+  .numbers--three dl > div:last-child { padding-right: 0; }
+}
+@media (max-width: 599px) {
+  .numbers--three dl { grid-template-columns: 1fr; }
+  .numbers--three dl > div, .numbers--three dl > div:nth-child(n) { padding: var(--s-5) 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .numbers--three dl > div:first-child { padding-top: 0; }
+  .numbers--three dl > div:last-child { padding-bottom: 0; border-bottom: 0; }
+}

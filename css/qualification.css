@@ -85,3 +85,6 @@
 @media (max-width: 520px) { .perf-figs { grid-template-columns: 1fr; } }
 .section--feature .spec-table > div, .section--feature .spec-table { border-color: var(--line-strong); }
 .section--feature .spec__note a { color: var(--green-deep); }
+
+/* Dec 22, 2026 (Adam's review): the on-time figure is out until Sal confirms it; the claims-rate box runs alone across the column so no empty cell sits beside it. */
+.perf-figs--one { grid-template-columns: minmax(0, 1fr); }

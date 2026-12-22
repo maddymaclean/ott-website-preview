@@ -91,6 +91,27 @@
   counts.forEach(function (el) { cio.observe(el); });
 })();
 
+/* ---- phone "See all" toggle (Dec 22, 2026, Adam's review): a grid with data-see-all="3" shows its first 3 items under 640px,
+   and its button (.see-all, aria-controls = the grid id) expands the rest in place, then reads "Show fewer". Desktop and
+   tablet never collapse (CSS). With JS off the button stays hidden and every item shows. ---- */
+(function () {
+  [].forEach.call(document.querySelectorAll("[data-see-all]"), function (grid) {
+    var n = +grid.getAttribute("data-see-all") || 3, kids = [].slice.call(grid.children);
+    var btn = grid.id && document.querySelector('.see-all[aria-controls="' + grid.id + '"]');
+    if (!btn || kids.length <= n) return;
+    kids.slice(n).forEach(function (k) { k.setAttribute("data-extra", ""); });
+    grid.classList.add("is-collapsed"); btn.hidden = false;
+    btn.addEventListener("click", function () {
+      var open = grid.classList.contains("is-collapsed");
+      grid.classList.toggle("is-collapsed", !open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = btn.getAttribute(open ? "data-less" : "data-more");
+      if (open) kids.slice(n).forEach(function (k) { k.classList.add("is-in"); });   /* no rise-in wait for cards revealed by the button */
+      else if (btn.getBoundingClientRect().top < 0) btn.scrollIntoView({ block: "center" });   /* collapsing above the fold: keep the button in view */
+    });
+  });
+})();
+
 /* ---- holiday calendar (#ott-holiday-cal on /quote and /technology/tools): opens on the current month, closed days filled green,
    today ringed (same holiday rules as the live /quote calendar). Separate from the menu code above so its early returns don't skip it. ---- */
 (function () {
