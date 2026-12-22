@@ -1,0 +1,27 @@
+/* Careers (loaded after css/ott-format.css). /employment-opportunities redirects here (merged Nov 23, 2026). */
+
+/* Why On Time (Nov 20 inner-pages pass): head + three ruled points left, the warehouse photo right (takes the copy's
+   height); no numbers (they aren't services or steps). Phones: copy, then a 3:2 photo. */
+.why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6) clamp(40px, 5vw, 80px); align-items: stretch; }
+.why-list { border-top: 2px solid var(--green); }
+.why-list > div { padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+.section--grey .why-list > div { border-bottom-color: var(--line-strong); }
+.why-list h3 { margin-bottom: var(--gap-small); font-size: 22px; }
+.why-list p { max-width: 56ch; }
+.why-photo { min-height: 320px; }
+.why-photo img { position: absolute; inset: 0; }
+.why > .no-role { grid-column: 1 / -1; margin-top: 0; }
+@media (max-width: 960px) { .why { grid-template-columns: 1fr; } .why-photo { min-height: 0; aspect-ratio: 3 / 2; } }
+
+/* job cards: 2 x 2, Apply button pinned to the foot of every card; 3px green top like the crisp panels */
+.jobs .job.card { padding: var(--s-5); border-color: var(--line-strong); border-top: 3px solid var(--green); }
+.jobs .h3 { margin-bottom: var(--s-3); }
+.job > p { margin-bottom: var(--s-4); }
+.job .job__label { margin-bottom: var(--s-2); font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--green-deep); }
+.job .job__apply { align-self: flex-start; margin-top: auto; min-width: 140px; }
+.job .dash-list { margin-bottom: var(--s-5); }
+@media (max-width: 1023px) { .jobs { grid-template-columns: 1fr; } .jobs > .card--wide { grid-column: auto; } }
+
+.no-role { margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--line-strong); font-size: 17px; color: var(--ink); }
+.no-role a { color: var(--green); font-weight: 600; text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.no-role a:hover { text-decoration-color: var(--ink); }

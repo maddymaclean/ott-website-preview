@@ -1,0 +1,42 @@
+/* Density and freight class calculator page only (loaded after css/ott-format.css and css/tools.css). */
+
+.density .hero .eyebrow a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.density .hero .eyebrow a:hover { color: var(--ink); }
+.dc { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--gap-card); align-items: stretch; }
+.dc .tool-card h2 { margin-bottom: var(--gap-title); }
+/* result: a grey crisp panel (1px edge), class as the big figure */
+.dc-result { padding: 28px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--grey); }
+.dc-result .eyebrow { margin-bottom: 4px; }
+.dc-result .calc-dl { background: transparent; }
+@media (max-width: 900px) { .dc { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .dc-result { padding: 22px 16px; } }
+
+/* ---------- Nov 20 inner-pages pass ---------- */
+/* hero: copy left, "How it's calculated" panel right at 1024px+ (under the copy on smaller screens) */
+.dc-hero .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); align-items: center; }
+.dc-hero__copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+@media (min-width: 1024px) { .dc-hero .hero__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(40px, 4.4vw, 72px); } }
+.dc-math { border-color: #fff; }   /* white panel on forest, 3px green top (ott-format.css) */
+.dc-math__steps { display: grid; padding: 4px 20px; }
+.dc-math__steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 14px 0; }
+.dc-math__steps li + li { border-top: 1px solid var(--line); }
+.dc-math__n { font-family: var(--display); font-size: 16px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; color: var(--green); }
+.dc-math__steps b { display: block; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.dc-math__steps span:not(.dc-math__n) { display: block; font-size: 16px; line-height: 1.45; color: var(--ink); font-variant-numeric: tabular-nums; }
+.dc-math .panel__foot b { color: var(--green-deep); }
+
+/* the result panel: crisp panel on white (grey fill, 3px green top), class as the big green figure */
+.dc-result .calc-class { color: var(--green); }
+
+/* density scale (grey section): copy left, a ruled white table right */
+.dc-scale__row { align-items: start; }
+.dc-scale .lead { margin-top: var(--gap-title); max-width: 44ch; }
+.dc-table-wrap { background: #fff; }
+.dc-table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+.dc-table th, .dc-table td { padding: 10px 20px; text-align: left; border-top: 1px solid var(--line); }
+.dc-table thead th { border-top: 0; background: #fff; font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--ink); border-bottom: 1px solid var(--line-strong); }
+.dc-table tbody th { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.dc-table td, .dc-table thead th:last-child { text-align: right; }
+.dc-table td { font-family: var(--display); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--green-deep); }
+.dc-table tbody tr:first-child th, .dc-table tbody tr:first-child td { border-top: 0; }
+@media (max-width: 420px) { .dc-table th, .dc-table td { padding: 9px 14px; } }

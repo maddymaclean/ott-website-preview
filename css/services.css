@@ -1,0 +1,70 @@
+/* Services page only (loaded after css/ott-format.css). */
+
+/* ---------- house box (Maddy, Nov 23): 1px #E3E7EC edge, 2px corners, a soft shadow, 3px green top rule.
+   Used by the facts box that closes each service row. ---------- */
+:root { --box-edge: #E3E7EC; --box-shadow: 0 1px 2px rgba(28, 33, 44, .05), 0 8px 24px -14px rgba(28, 33, 44, .18); }
+
+/* ---------- hero: the shared forest photo hero (.hero--photo, photo 01) with the white jump bar right under it, sticky under the
+   menu bar (.hero--with-bar + .jump-bar, ott-format.css). The Service lineup panel and the show-on-scroll jump bar were removed
+   Dec 3, 2026 (Maddy), so this sheet has no hero or jump-bar rules. ---------- */
+
+/* ---------- International: a crisp status panel (available today / coming late 2026) ---------- */
+.intl { width: 100%; }
+.intl .panel__head { max-width: none; }   /* the head row runs full width */
+.intl__row { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-small); padding: 20px; }
+.intl__row + .intl__row { border-top: 1px solid var(--line); }
+.intl__row .h3 { font-size: 20px; }
+.intl__status { display: inline-flex; align-items: center; gap: 8px; padding: 3px 8px; border: 1px solid var(--green); border-radius: var(--radius);
+  background: var(--green-pale); color: var(--green-deep); font-size: 14px; font-weight: 600; line-height: 1.3; }
+.intl__status::before { content: ""; width: 6px; height: 6px; background: var(--green); }
+
+/* anchor landing (#ltl, #final-mile, ...) is handled by html { scroll-padding-top } in ott-format.css (menu bar + jump bar);
+   don't add scroll-margin here too, or the offsets add up and rows land ~120px low. */
+
+/* ---------- service rows (clean pass, Maddy's pick Dec 3, 2026). Row = copy (number, title, one paragraph, one button) beside
+   the photo, which takes the copy's height; a slim facts box closes the row: figure left, up to 4 points in one ruled line.
+   Rows without a photo put the facts box (Brokerage) or the lanes panel (International) beside the copy. ---------- */
+.xc-row { padding-block: var(--section-pad); background: #fff; }
+.xc-row--grey { background: var(--grey); }
+.xc-row__inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-8); row-gap: var(--s-6); }
+.xc-row.is-flip .xc-row__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.xc-row__copy { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.xc-row.is-flip .xc-row__copy { grid-column: 2; }
+.xc-row__copy .eyebrow { margin-bottom: var(--gap-eyebrow); }
+.xc-row__copy h2 { font-size: clamp(32px, 3.2vw, 46px); font-weight: 600; line-height: 1.05; letter-spacing: -.005em; }
+.xc-row__text { margin-top: var(--gap-title); max-width: 62ch; }
+.xc-row__copy .btn-row { margin-top: var(--gap-actions); gap: var(--s-5); }
+.xc-row__photo { grid-column: 2; grid-row: 1; align-self: stretch; min-height: 300px; }
+.xc-row.is-flip .xc-row__photo { grid-column: 1; }
+.xc-row__photo img { position: absolute; inset: 0; }
+/* the facts box: the house box (white on grey rows, #F5F6F7 on white rows), 1px edge, 3px green top rule, soft shadow */
+.xc-facts { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 4fr); align-items: center;
+  padding: var(--s-5); background: var(--grey); border: 1px solid var(--box-edge); border-top: 3px solid var(--green); border-radius: var(--radius); box-shadow: var(--box-shadow); }
+.xc-row--grey .xc-facts { background: #fff; }
+.xc-facts__fig { padding-right: var(--s-5); }
+.xc-facts__fig b { display: block; font-family: var(--display); font-size: clamp(28px, 2.4vw, 34px); font-weight: 600; line-height: 1; letter-spacing: -.01em; white-space: nowrap; color: var(--ink); }
+.xc-facts__fig.is-key b { color: var(--green); }
+.xc-facts__fig span { display: block; margin-top: var(--s-2); font-size: 15px; line-height: 1.4; color: var(--ink); }
+.xc-facts__list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-self: stretch; }
+.xc-facts__list li { display: flex; align-items: center; padding: 0 var(--s-4); border-left: 1px solid var(--line-strong); font-size: 16px; line-height: 1.4; color: var(--ink); }
+/* no-photo rows: the facts box / lanes panel sits beside the copy, centered on it */
+.xc-row--nophoto .xc-facts, .xc-row--nophoto .intl { grid-column: 2; grid-row: 1; align-self: center; }
+.xc-row--nophoto.is-flip .intl { grid-column: 1; }
+.xc-row--nophoto .xc-facts { grid-template-columns: 1fr; row-gap: var(--s-4); }
+.xc-row--nophoto .xc-facts__fig { padding-right: 0; }
+.xc-row--nophoto .xc-facts__list { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-columns: auto; column-gap: var(--s-5); }
+.xc-row--nophoto .xc-facts__list li { padding: var(--s-3) 0; border-left: 0; border-top: 1px solid var(--line-strong); }
+@media (max-width: 960px) {
+  .xc-row__inner, .xc-row.is-flip .xc-row__inner { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+  .xc-row__inner > *, .xc-row.is-flip .xc-row__inner > *,
+  .xc-row--nophoto .xc-facts, .xc-row--nophoto .intl, .xc-row--nophoto.is-flip .intl { grid-column: 1; grid-row: auto; }
+  .xc-row__photo { aspect-ratio: 3 / 2; min-height: 0; }
+  .xc-facts { grid-template-columns: 1fr; row-gap: var(--s-4); }
+  .xc-facts__fig { padding-right: 0; }
+  .xc-facts__list, .xc-row--nophoto .xc-facts__list { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-columns: auto; column-gap: var(--s-5); }
+  .xc-facts__list li, .xc-row--nophoto .xc-facts__list li { align-items: flex-start; padding: var(--s-3) 0; border-left: 0; border-top: 1px solid var(--line-strong); font-size: 15px; }
+}
+@media (max-width: 480px) {
+  .xc-facts__list, .xc-row--nophoto .xc-facts__list { grid-template-columns: 1fr; }
+  .xc-facts__list li, .xc-row--nophoto .xc-facts__list li { padding: var(--s-2) 0; }
+}

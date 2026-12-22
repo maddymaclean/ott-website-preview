@@ -1,0 +1,108 @@
+/* Quote page only (loaded after css/ott-format.css). Full quote form + holiday calendar aside. */
+
+/* hero (Nov 20 inner-pages pass): copy left, LTL dock photo right at 1024px+; under 1024 the photo is left out so the form
+   sits right under the buttons (this is the conversion page) */
+.quote-hero .h1 { max-width: 16ch; }
+.quote-hero__media { aspect-ratio: 3 / 2; }
+@media (max-width: 1023px) { .quote-hero__media { display: none; } }
+.hero-inline { color: var(--green); font-weight: 600; text-decoration-color: var(--green); text-underline-offset: 3px; }
+.hero-inline:hover { text-decoration-color: var(--ink); }
+
+/* form left, aside right; aside drops under the form below 1024px */
+.quote-layout { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: clamp(28px, 4vw, 56px); align-items: start; }
+@media (max-width: 1023px) { .quote-layout { grid-template-columns: 1fr; } }
+
+.qform { min-width: 0; }
+.qestimate { padding-bottom: var(--s-5); }
+/* line shown when the homepage quote start filled the lane (grey crisp panel) */
+.qprefill { margin-bottom: 20px; padding: 12px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--grey); font-size: 17px; font-weight: 500; color: var(--ink); }
+.qestimate p { margin-top: var(--gap-small); }
+
+/* each group: a rule above, title, fields */
+.qblock { margin: 0; padding: 24px 0 26px; border: 0; border-top: 1px solid var(--line); min-width: 0; }
+.qblock__title { display: flex; align-items: center; gap: 12px; float: left; width: 100%; margin-bottom: 14px; padding: 0;
+  font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: 0; color: var(--ink); }
+.qblock__title + * { clear: both; }
+/* step numbers on the three groups: green Inter Tight 01 / 02 / 03, same as the site's step labels */
+.qblock__n { font-family: var(--display); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--green); min-width: 22px; }
+.qblock:first-of-type { border-top: 2px solid var(--green); }
+.qcount { padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.qhint { margin-bottom: 16px; max-width: 72ch; }
+.qhint strong { color: var(--ink); }
+
+.qgrid { display: grid; gap: 16px 14px; }
+.qgrid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.qgrid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.qgrid .span-all { grid-column: 1 / -1; }
+.req { color: var(--green-deep); }
+.zip-row { display: flex; gap: 8px; }
+.zip-row select { flex: 0 0 84px; width: 84px; }
+.zip-row input { flex: 1; min-width: 0; }
+
+.commodity { padding: 18px 20px 20px; background: var(--grey); border: 1px solid var(--line); border-radius: var(--radius); }
+.commodity__label { margin-bottom: 12px; font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--muted); }
+.qadd { margin-top: var(--s-4); min-height: 46px; }
+
+/* accessorials: plain checkbox lists, two ends side by side */
+.acc-group__title { margin-bottom: 8px; font-size: 17px; font-weight: 600; color: var(--ink); }
+.checks { display: grid; gap: 2px; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 17px; color: var(--ink); cursor: pointer; }
+.check input { flex-shrink: 0; width: 18px; height: 18px; margin: 0; accent-color: var(--green); }
+.qservice { margin-top: var(--s-5); max-width: 320px; }
+@media (max-width: 560px) { .qservice { max-width: none; } }
+
+.qsubmit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 24px 0; border-top: 1px solid var(--line); }
+.qsubmit .btn { min-width: 200px; }
+.qnote { font-size: 15px; color: var(--text); max-width: 52ch; }
+#preview-msg { flex-basis: 100%; color: var(--green-deep); font-weight: 500; }
+
+.qlegal { font-size: 15px; line-height: 1.55; max-width: 92ch; }
+.tariffs { margin-top: 16px; }
+.tariffs summary { cursor: pointer; width: fit-content; font-size: 17px; font-weight: 500; color: var(--green); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px; }
+.tariffs summary:hover { text-decoration-color: var(--ink); }
+.tariffs ul { margin-top: 12px; }
+.tariffs a { color: var(--ink); text-underline-offset: 3px; }
+.tariffs a:hover { text-decoration-color: var(--green); }
+
+/* aside: live estimate summary (crisp panel, 3px green top) + dispatch box. Sticky beside the form when the viewport is
+   tall enough to show it whole; side by side under the form on tablets, stacked on phones. */
+.qaside { display: grid; gap: var(--s-5); align-content: start; }
+@media (min-width: 1024px) and (min-height: 760px) { .qaside { position: sticky; top: calc(var(--header-h) + var(--s-5)); } }
+@media (max-width: 1023px) { .qaside { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+@media (max-width: 640px) { .qaside { grid-template-columns: 1fr; } }
+.qsum .panel__body { padding: 4px 20px 20px; }
+.qsum__list { margin: 0; }
+.qsum__list > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.qsum__list dt { font-size: 15px; font-weight: 600; color: var(--ink); }
+.qsum__list dd { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.qsum__status { display: flex; align-items: center; gap: 10px; margin-top: var(--s-4); font-size: 15px; font-weight: 600; color: var(--ink); }
+.qsum__status::before { content: ""; flex-shrink: 0; width: 8px; height: 8px; border: 1.5px solid var(--green); border-radius: 50%; background: #fff; }
+.qsum.is-ready .qsum__status { color: var(--green-deep); }
+.qsum.is-ready .qsum__status::before { background: var(--green); }
+.qsum__go { width: 100%; margin-top: var(--s-4); }
+@media (max-width: 1023px) { .qsum__go { display: none; } }   /* under the form already: the form's own button is right above */
+/* trust facts in the panel foot: grey row, green Inter Tight figures */
+.qsum__trust { display: grid; padding: 4px 20px; border-top: 1px solid var(--line); background: var(--grey); }
+.qsum__trust li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 0; font-size: 15px; line-height: 1.4; color: var(--ink); }
+.qsum__trust li + li { border-top: 1px solid var(--line-strong); }
+.qsum__trust b { font-family: var(--display); font-size: 17px; font-weight: 600; color: var(--green-deep); white-space: nowrap; }
+/* dispatch box: the same crisp panel (3px green top from ott-format.css), white on the white section */
+.qcall { padding: 20px 20px 22px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; }
+.qcall p { margin-top: var(--gap-small); }
+.qcall .cal__title { padding: 0; border: 0; }   /* head sits on the panel's own padding */
+.qcall__phone { display: inline-block; margin-top: 10px; font-family: var(--display); font-size: 26px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
+.qcall__phone:hover { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 4px; }
+
+/* holiday schedule row (grey, under the form): copy left, the shared calendar right (white on grey) */
+.qholidays__row { align-items: center; }
+.qholidays .lead { margin-top: var(--gap-title); max-width: 44ch; }
+.qholidays .cal { width: 100%; max-width: 480px; justify-self: end; padding-top: 20px; }
+@media (max-width: 960px) { .qholidays .cal { justify-self: start; } }
+
+@media (max-width: 860px) { .qgrid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .qgrid--2 { grid-template-columns: 1fr; }
+  .commodity { padding: 16px 14px 18px; }
+  .qsubmit .btn { width: 100%; }
+}

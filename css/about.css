@@ -1,0 +1,67 @@
+/* About page only (loaded after css/ott-format.css). */
+
+/* Our story: copy left, Maddy's own truck photo right (cropped square on desktop, keeps the logo and "Since 1983" in frame) */
+.story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.story .h2 { max-width: 20ch; margin-bottom: var(--gap-title); }
+.story__hq { margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line); color: var(--ink); }
+.story__hq b { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--muted); }
+.story__photo { margin: 0; border-radius: var(--radius); overflow: hidden; }
+.story__photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 58%; }
+@media (max-width: 960px) {
+  .story { grid-template-columns: 1fr; }
+  .story__photo img { aspect-ratio: 4 / 3; object-position: 50% 52%; }
+}
+
+/* Credentials (white) and Careers (grey) are two full-width sections (split Nov 23, 2026: side by side they looked crammed).
+   Order: RK family (grey feature) -> Credentials (white) -> Careers (grey) -> green closing band; no two same surfaces touch. */
+.about-cred .sec-head { margin-bottom: var(--s-6); }
+.about-note { margin: var(--s-5) 0 0; color: var(--text); }
+.about-careers__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-6) var(--s-8); align-items: center; }
+.about-careers__copy .h2 { margin-bottom: var(--gap-title); }
+.about-careers__copy .lead { max-width: 60ch; margin: 0; color: var(--ink); }
+.about-careers .btn-row { gap: var(--s-5); }
+@media (max-width: 899px) { .about-careers__inner { grid-template-columns: 1fr; align-items: start; } }
+
+/* ---------- inner-page upgrade (Nov 20) ---------- */
+/* hero photo 01 is a 21:9 frame; the 4:3 hero crop keeps the truck and the skyline (object-position set inline) */
+
+/* "Part of the RK Logistics family" is the page's one feature section (grey + 4px green top rule, white neighbors):
+   the two cards sit as white boxes with a darker 1px edge on the grey */
+.section--feature .card { border-color: var(--line-strong); border-top-color: var(--green); }
+#family .sec-head .lead { max-width: 64ch; }
+
+/* credentials: one even row of 5 small white boxes across the container (1px edge, 3px green top rule, Inter Tight 600);
+   3 across under 900px, 2 across on phones */
+.cred { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.cred li { padding: var(--s-5) var(--s-4); background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--green); border-radius: var(--radius);
+  font-family: var(--display); font-size: clamp(18px, 1.5vw, 21px); font-weight: 600; line-height: 1.25; letter-spacing: 0;
+  font-variant-numeric: tabular-nums; color: var(--ink); }
+@media (max-width: 899px) { .cred { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cred { grid-template-columns: 1fr; gap: var(--s-3); } .cred li { padding: var(--s-4); } }   /* one even column: no lone tile, no uneven rows */
+
+/* ---------- numbers grid (moved from the homepage and ott-format.css, Nov 23, 2026; widened Nov 23): white, 4 + 4 even
+   columns that fill the page's standard .container, so the first figure lines up with "Our story" above and the RK family
+   head below (no outer box edges, no inset). Thin #E4E6EA dividers only between columns and between the two rows.
+   White like Our story above it, so it keeps a 1px top rule; the grey feature section follows with its green top rule.
+   The whole figure line is OTT green 600, units ("years", "states", "countries") and signs included; captions stay navy. ---------- */
+.numbers { background: #fff; color: var(--ink); border-top: 1px solid var(--line); padding-block: var(--section-pad); }
+.numbers dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+.numbers dl > div { padding: var(--s-6) var(--s-6); text-align: left; border-left: 1px solid var(--line); }
+.numbers dl > div:nth-child(4n + 1) { padding-left: 0; border-left: 0; }
+.numbers dl > div:nth-child(4n) { padding-right: 0; }
+.numbers dl > div:nth-child(-n + 4) { padding-top: 0; border-bottom: 1px solid var(--line); }
+.numbers dl > div:nth-child(n + 5) { padding-bottom: 0; }
+.numbers dt { font-family: var(--display); font-size: clamp(38px, 3.4vw, 52px); font-weight: 600; line-height: 1; letter-spacing: -.01em; white-space: nowrap;
+  font-variant-numeric: tabular-nums; color: var(--green); }
+.numbers .unit { font-size: .5em; font-weight: 600; letter-spacing: 0; color: var(--green); }
+.numbers dd { margin: var(--s-3) 0 0; font-size: 15px; line-height: 1.45; color: var(--text); text-wrap: pretty; }
+@media (max-width: 899px) {
+  .numbers dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numbers dl > div,
+  .numbers dl > div:nth-child(-n + 4),
+  .numbers dl > div:nth-child(n + 5) { padding: var(--s-5) 0 var(--s-5) var(--s-4); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .numbers dl > div:nth-child(2n + 1) { padding-left: 0; padding-right: var(--s-4); border-left: 0; }
+  .numbers dl > div:nth-child(-n + 2) { padding-top: 0; }
+  .numbers dl > div:nth-last-child(-n + 2) { padding-bottom: 0; border-bottom: 0; }
+}
+@media (max-width: 480px) { .numbers dt { font-size: 34px; } }

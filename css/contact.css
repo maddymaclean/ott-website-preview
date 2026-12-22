@@ -1,0 +1,44 @@
+/* Contact page only (loaded after css/ott-format.css). Nov 20 inner-pages pass: company card in the hero, three desks
+   as ruled figure cells, then the message form beside the dispatch photo on the grey band. */
+
+/* hero: copy left, a white company card right (1024px+) */
+@media (min-width: 1024px) {
+  .hero .ct-hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(40px, 5vw, 80px); align-items: center; }
+}
+.ct-card { width: 100%; border-color: #fff; }
+@media (max-width: 1023px) { .ct-card { max-width: 560px; margin-top: var(--s-6); } }
+.ct-card__open { padding: 2px 8px; border: 1px solid var(--green); border-radius: var(--radius); background: var(--green-pale); font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--green-deep); }
+.contact-facts { display: grid; margin: 0; padding: var(--s-2) var(--s-5) var(--s-3); }
+.contact-facts div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-3); padding: 12px 0; border-bottom: 1px solid var(--line); }
+.contact-facts div:last-child { border-bottom: 0; }
+.contact-facts dt { font-size: 15px; font-weight: 600; color: var(--ink); padding-top: 1px; }
+.contact-facts dd { margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink); }
+.contact-facts a { color: var(--green-deep); font-weight: 600; text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.contact-facts a:hover { text-decoration-color: var(--ink); }
+@media (max-width: 420px) { .contact-facts div { grid-template-columns: 1fr; gap: 0; } }
+
+/* three desks: label, big phone number, one line; three ruled cells under a 2px green rule */
+.desk-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--green); }
+.desk-list li { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; padding: var(--s-5) var(--s-6) var(--s-6); border-bottom: 1px solid var(--line); }
+.desk-list li + li { border-left: 1px solid var(--line); }
+.desk-list li:first-child { padding-left: 0; }
+.desk-list li:last-child { padding-right: 0; }
+.desk-list__label { font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--green-deep); }
+.desk-list__phone { width: fit-content; font-family: var(--display); font-size: clamp(28px, 2.6vw, 38px); font-weight: 600; letter-spacing: -.01em; line-height: 1.1;
+  font-variant-numeric: tabular-nums; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.desk-list__phone:hover { color: var(--green-deep); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.desk-list p { font-size: 17px; }
+@media (max-width: 860px) {
+  .desk-list { grid-template-columns: 1fr; }
+  .desk-list li, .desk-list li:first-child, .desk-list li:last-child { padding: var(--s-5) 0; }
+  .desk-list li + li { border-left: 0; }
+}
+
+/* message: dispatch photo (takes the form's height) left, form right */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: stretch; }
+.contact-photo { min-height: 320px; }
+.contact-photo img { position: absolute; inset: 0; }
+@media (max-width: 960px) { .contact-grid { grid-template-columns: 1fr; } .contact-photo { min-height: 0; aspect-ratio: 3 / 2; } }
+
+/* form box: the crisp panel (white, 1px edge) like the hero quote card */
+.contact-form { background: #fff; }

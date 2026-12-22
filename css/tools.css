@@ -1,0 +1,50 @@
+/* Shipping Resources (technology/tools) and the density calculator page (loaded after css/ott-format.css). */
+
+.tool-row { align-items: center; }
+.tool-copy .lead { margin-top: var(--gap-title); }
+.tool-more { margin-top: var(--s-5); }
+.tool-card { padding: var(--s-6); }
+.tool-card h3 { margin-bottom: var(--gap-small); }
+.tool-card .btn-row { margin-top: var(--gap-actions); }
+.section--grey .tool-card { background: #fff; }
+.section:not(.section--grey) .tool-card { background: var(--grey); }
+.tool-card { border-color: var(--line-strong); }
+
+/* ---------- density and class calculator (ids from the live page: tc-* on tools, dc-* on the full page) ---------- */
+.calc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.calc-note { margin-top: var(--s-4); font-size: 15px; line-height: 1.55; color: var(--text); }
+.calc-actions { margin-top: var(--s-5); }
+.calc .eyebrow { margin-bottom: 4px; }
+.calc-class { margin-top: 6px; font-family: var(--display); font-size: clamp(40px, 4vw, 56px); font-weight: 600; line-height: 1.05; letter-spacing: -.01em; color: var(--ink); }
+.calc-class span { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--text); }
+.calc-dl { margin: var(--s-4) 0 0; border-top: 1px solid var(--line-strong); }
+.calc-dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line-strong); }
+.calc-dl dt { color: var(--text); }
+.calc-dl dd { margin: 0; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums;
+  font-size: 16px; }
+@media (max-width: 560px) { .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .calc-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } .calc-actions .btn { width: 100%; } }
+
+/* ---------- holiday calendar: placement only (the calendar itself is shared, ott-format.css section 21) ---------- */
+.cal { max-width: none; width: 100%; justify-self: stretch; }   /* same width as the other right-column panels */
+.tool-card.cal { padding: var(--s-5) 0 0; background: #fff; border-color: var(--line-strong); }
+@media (max-width: 420px) { .tool-card { padding: var(--s-5) var(--s-4); } }
+
+/* ---------- Nov 20 inner-pages pass ---------- */
+/* hero: photo hero with the jump bar (warehouse photo 03 right at 1024px+) */
+.tools .hero-media { aspect-ratio: 16 / 10; }
+/* Blank BOL: a crisp document panel; the form's boxes as a ruled sheet (yours / already filled / leave blank), then the note and buttons */
+.bol-doc { background: var(--grey); }
+.bol-doc__tag { padding: 1px 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; font-size: 14px; font-weight: 600; color: var(--ink); }
+.bol-doc__sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 20px 20px 0; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.bol-doc__sheet > div { display: grid; gap: 4px; padding: 14px 16px; min-height: 84px; }
+.bol-doc__sheet > div:nth-child(even) { border-left: 1px solid var(--line); }
+.bol-doc__sheet > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+.bol-doc__sheet dt { font-size: 14px; font-weight: 600; letter-spacing: .01em; color: var(--ink); }
+.bol-doc__sheet dd { margin: 0; align-self: end; font-size: 15px; line-height: 1.4; color: var(--ink); }
+.bol-doc__sheet dd.is-yours { padding-bottom: 2px; border-bottom: 1px solid var(--line-strong); }
+.bol-doc__sheet dd.is-set { font-weight: 600; color: var(--green-deep); }
+.bol-doc__sheet dd.is-blank { padding: 2px 8px; width: fit-content; border: 1px dashed var(--green); border-radius: var(--radius); color: var(--green-deep); font-weight: 600; }
+.bol-doc__body { padding: 20px 20px 24px; }
+.bol-doc__body h3 { margin-bottom: var(--gap-small); }
+.bol-doc__body .btn-row { margin-top: var(--gap-actions); }
+@media (max-width: 420px) { .bol-doc__sheet { margin: 16px 16px 0; } .bol-doc__sheet > div { padding: 12px; } .bol-doc__body { padding: 16px 16px 20px; } }

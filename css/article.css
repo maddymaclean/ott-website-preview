@@ -1,0 +1,164 @@
+/* Long-form reading layout (batch F): blog index, blog posts, Privacy, and Terms. Loaded after css/ott-format.css.
+   Follows RK's article/legal format (light header band, "On this page" rail beside a 720px reading column) in OTT colors.
+   Photos (Nov 20): her AI set only; blog cards and post covers (14 sales, 03 ISO), the blog hero (01). Legal pages: none. */
+
+/* ---------- reading width: rail (240) + gap (80) + column (720) on wide screens, the column alone below 1100px ---------- */
+.read-wrap { width: min(1040px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.read-wrap--narrow { width: min(640px, 100% - 2 * var(--gutter)); }
+@media (max-width: 1099px) { .read-wrap { width: min(720px, 100% - 2 * var(--gutter)); } }
+
+/* ---------- header band (deep forest #184A30 like every hero, white text, left-aligned, compact: a document, not a landing page) ---------- */
+.read-head { background: var(--forest); color: #fff; padding-block: var(--hero-pad); }
+.read-head .eyebrow { font-size: 15px; letter-spacing: .01em; color: var(--on-forest-tint); }
+.read-head__back { display: inline-block; margin-bottom: var(--s-5); font-size: 16px; font-weight: 500; color: #fff; text-decoration: none; }
+.read-head__back::before { content: "\2190\00a0"; color: var(--on-forest-tint); }
+.read-head__back:hover { text-decoration: underline; text-underline-offset: 3px; }
+.read-head :focus-visible { outline-color: #fff; }
+.read-title { max-width: 26ch; font-size: clamp(34px, 3.6vw, 52px); font-weight: 600; line-height: 1.06; letter-spacing: -.005em; color: #fff; text-wrap: balance; }
+@media (max-width: 640px) { .read-title { font-size: 28px; line-height: 1.14; } }
+.read-meta { margin-top: var(--s-4); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; font-size: 16px; line-height: 1.5; color: #fff; }
+.read-meta > span + span::before { content: ""; display: inline-block; width: 1px; height: 16px; margin-inline: 16px; vertical-align: -3px; background: rgba(255, 255, 255, .3); }   /* same divider as the hero credentials */
+.read-meta b { font-weight: 600; color: #fff; }
+.read-lead { margin-top: var(--s-4); max-width: 62ch; font-size: clamp(19px, 1.6vw, 21px); line-height: 1.55; color: var(--text); }
+/* blog index and "Keep reading": the same left edge as the header band, the full reading width */
+.read-wrap--list { width: min(1040px, 100% - 2 * var(--gutter)); }
+
+/* ---------- body ---------- */
+.read-body { padding-block: var(--section-pad); background: #fff; }
+.read-grid { display: grid; grid-template-columns: 240px minmax(0, 720px); gap: 80px; }
+.read-grid--single { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1099px) { .read-grid { grid-template-columns: minmax(0, 1fr); gap: 0; } .read-rail-spacer { display: none; } }
+/* posts without h2 sections (ISO post): the rail column is kept empty so the text sits on the same edge as the other post */
+
+/* "On this page": a rail beside the text on wide screens, a fold-out box above the text below 1100px */
+.read-toc { position: sticky; top: calc(var(--header-h) + 28px); align-self: start; max-height: calc(100vh - var(--header-h) - 56px);
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.read-toc__label { margin-bottom: 12px; font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--green-deep); }
+.read-toc ol, .read-toc-m ol { border-left: 1px solid var(--line); }
+.read-toc a, .read-toc-m a { display: block; margin-left: -1px; padding: 6px 0 6px 14px; border-left: 2px solid transparent; font-size: 15px;
+  line-height: 1.4; color: var(--text); text-decoration: none; }
+.read-toc a:hover, .read-toc-m a:hover { color: var(--green-deep); border-left-color: var(--green); }
+.read-toc-m { display: none; margin-bottom: 32px; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.read-toc-m summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; cursor: pointer;
+  list-style: none; font-size: 17px; font-weight: 500; color: var(--ink); }
+.read-toc-m summary::-webkit-details-marker { display: none; }
+.read-toc-m summary::after { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-right: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink); transform: translateY(-2px) rotate(45deg); }
+.read-toc-m[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.read-toc-m ol { margin: 0 18px 16px; }
+@media (max-width: 1099px) { .read-toc { display: none; } .read-toc-m { display: block; } }
+
+/* reading column */
+.prose-long { min-width: 0; max-width: 640px; font-size: 18px; line-height: 1.7; color: var(--text); overflow-wrap: break-word; }
+.prose-long > * + * { margin-top: 18px; }
+.prose-long > .intro { font-size: 20px; line-height: 1.6; color: var(--ink); }
+.prose-long h2 { margin-top: 48px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: clamp(25px, 2.1vw, 30px);
+  font-weight: 600; line-height: 1.2; letter-spacing: -.005em; }
+.prose-long > h2:first-child, .prose-long > .read-toc-m + h2 { margin-top: 0; }
+.prose-long > .read-toc-m + * { margin-top: 0; }
+.prose-long h2 .num { font-size: .62em; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0; color: var(--green); vertical-align: .2em; }
+.prose-long h3 { margin-top: 32px; font-size: 21px; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
+.prose-long h2 + *, .prose-long h3 + * { margin-top: 12px; }
+.prose-long h2 + * { margin-top: 18px; }
+.prose-long strong { color: var(--ink); }
+.prose-long a { color: var(--green); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px; }
+.prose-long a:hover { text-decoration-color: var(--ink); }
+.prose-long .label { margin-top: 24px; font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--muted); }
+.prose-long .label + ul { margin-top: 10px; }
+.prose-long ul { display: grid; gap: 8px; }
+.prose-long ul li { position: relative; padding-left: 24px; }
+.prose-long ul li::before { content: ""; position: absolute; left: 0; top: .82em; width: 10px; height: 1px; background: var(--ink); }   /* a thin 1px rule, not a dash */
+/* key points box (press-release highlights): crisp gray panel; pull quote: an ink rule on top like .statement */
+.prose-long .keypoints { padding: var(--s-5) var(--s-6); background: var(--grey); border: 1px solid var(--line); border-radius: var(--radius); }
+.prose-long .pull { padding: var(--s-4) 0 0; border-top: 2px solid var(--green); font-family: var(--display); letter-spacing: 0; }
+.prose-long .keypoints li { color: var(--ink); font-weight: 500; }
+.prose-long .pull { margin-inline: 0; margin-bottom: 0; font-size: 20px; line-height: 1.55; color: var(--ink); }
+.prose-long .pull footer { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--text); }
+.prose-long .contact-block p { margin: 0; }
+.prose-long .contact-block p + p { margin-top: 4px; }
+/* sources: a quiet note under the article */
+.prose-long .sources { margin-top: var(--s-7); padding-top: var(--s-4); border-top: 1px solid var(--line); font-size: 16px; line-height: 1.6; }
+.prose-long .sources h2 { margin: 0 0 8px; padding: 0; border: 0; font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--muted); }
+.prose-long .sources ul { gap: var(--s-1); }
+.prose-long .sources h2 + ul { margin-top: var(--s-2); }
+@media (max-width: 640px) {
+  .prose-long { font-size: 17px; }
+  .prose-long > .intro { font-size: 19px; }
+  .prose-long h2 { margin-top: 40px; }
+  .prose-long .keypoints { padding: var(--s-4) var(--s-5); }
+  .read-meta { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .read-meta > span + span::before { display: none; }   /* wrapped meta lines: no stray divider */
+  .prose-long .pull { font-size: 19px; }
+}
+
+/* ---------- post list (blog index and "Keep reading"): ruled rows, no cover images ---------- */
+.post-list { border-top: 1px solid var(--line); }
+.post-list > li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 40px; padding: var(--s-6) 0; border-bottom: 1px solid var(--line); }
+.post-list time { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.5; color: var(--muted); padding-top: 6px; }
+.post-list h3 { max-width: 36ch; }
+.post-list h3 a { color: var(--ink); text-decoration: none; }
+.post-list h3 a:hover { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.post-list p { margin-top: var(--s-2); max-width: 68ch; }
+.post-list .arrow-link { margin-top: var(--s-4); }
+.section--grey .post-list, .section--grey .post-list > li { border-color: var(--line-strong); }
+@media (max-width: 760px) { .post-list > li { grid-template-columns: minmax(0, 1fr); padding: var(--s-5) 0; } .post-list time { padding-top: 0; } }
+
+/* ---------- Nov 20 inner-pages pass ---------- */
+/* posts: the cover photo straddles the lower edge of the forest header (same left edge and width as the reading wrap) */
+.read-head--cover, .read-body--cover { --cover-lap: clamp(48px, 7vw, 112px); }
+.read-head--cover { padding-bottom: calc(var(--hero-pad) + var(--cover-lap)); }
+.read-body--cover { display: flow-root; padding-top: 0; }   /* flow-root: the negative margin below pulls the photo up over the header instead of collapsing */
+.read-cover-wrap { margin-top: calc(-1 * var(--cover-lap)); margin-bottom: var(--section-pad); }
+.read-cover { aspect-ratio: 16 / 7; width: 100%; }
+@media (max-width: 640px) { .read-cover { aspect-ratio: 3 / 2; } .read-cover-wrap { margin-bottom: var(--s-6); } }
+
+/* "On this page": green tabular numbers, the section in view marked by js/read-toc.js */
+.read-toc a, .read-toc-m a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; }
+.toc-n { min-width: 1.7em; font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--green); }
+.read-toc a.is-current { color: var(--green-deep); font-weight: 600; border-left-color: var(--green); }
+
+/* legal pages: sections open on a 2px green rule with the green number in front; the opening paragraph sits in a crisp
+   panel; "Term: definition" paragraphs get a quiet 2px edge so the definitions scan. Wording unchanged. */
+.prose-long--legal > .intro { padding: var(--s-5) var(--s-6); background: #fff; border: 1px solid var(--line-strong); border-top: 3px solid var(--green); border-radius: var(--radius); font-size: 19px; }
+.prose-long--legal > .read-toc-m + .intro { margin-top: 0; }
+.prose-long--legal h2 { display: flex; align-items: baseline; gap: 12px; margin-top: var(--s-8); padding: var(--s-4) 0 0; border-bottom: 0; border-top: 2px solid var(--green); }
+.prose-long--legal h2 .num { flex-shrink: 0; min-width: 1.5em; font-size: .78em; vertical-align: baseline; }
+.prose-long--legal h3 { margin-top: var(--s-6); }
+.prose-long--legal > p:has(> strong:first-child) { padding-left: var(--s-4); border-left: 2px solid var(--line-strong); }
+.prose-long--legal .label { color: var(--green-deep); }
+@media (max-width: 640px) { .prose-long--legal > .intro { padding: var(--s-4) var(--s-5); font-size: 18px; } .prose-long--legal h2 { margin-top: var(--s-7); } }
+
+/* post articles: key points as a crisp panel (white, 3px green top), labels green */
+.prose-long .keypoints { background: #fff; border-color: var(--line-strong); border-top: 3px solid var(--green); }
+.prose-long .label { color: var(--green-deep); }
+.prose-long .sources h2 { color: var(--green-deep); }
+.read-head .read-meta b { font-weight: 600; }
+
+/* blog index: two photo cards, the whole card is the link (title link stretched) */
+.post-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-card); }
+.post-card { position: relative; display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid var(--line-strong); border-top: 3px solid var(--green); border-radius: var(--radius); overflow: hidden; }
+.post-card__photo { aspect-ratio: 16 / 9; border-radius: 0; }
+.post-card__photo img { transition: transform .4s ease; }
+.post-card:hover .post-card__photo img { transform: scale(1.02); }
+@media (prefers-reduced-motion: reduce) { .post-card__photo img { transition: none; } .post-card:hover .post-card__photo img { transform: none; } }
+.post-card__body { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-5); }
+.post-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; font-size: 15px; font-weight: 600; color: var(--green-deep); }
+.post-card__meta time { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }
+.post-card__meta > * + *::before { content: ""; display: inline-block; width: 1px; height: 14px; margin-inline: 12px; vertical-align: -2px; background: var(--line-strong); }
+.post-card h3 { max-width: 34ch; }
+.post-card h3 a { color: var(--ink); text-decoration: none; }
+.post-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.post-card:hover h3 a, .post-card h3 a:focus-visible { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.post-card p { max-width: 62ch; }
+@media (max-width: 760px) { .post-grid { grid-template-columns: 1fr; } .post-card__body { padding: var(--s-5); } }
+
+/* ---------- print: just the document ---------- */
+@media print {
+  .site-header, .site-footer, .cta-band, .read-toc, .read-toc-m, .skip-link { display: none !important; }
+  .read-head { background: none; color: #000; padding: 0 0 16px; }
+  .read-head :is(.read-title, .read-meta, .read-meta b, .eyebrow) { color: #000; }
+  .read-grid { display: block; }
+  .read-cover-wrap { display: none; }
+  .read-head--cover { padding-bottom: 16px; }
+  .read-meta > span + span::before { background: #000; }
+}

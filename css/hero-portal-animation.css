@@ -1,0 +1,87 @@
+/* Homepage hero: the animated customer portal preview (Maddy's pick Nov 23, 2026). js/hero-portal-animation.js adds a
+   decorative scene to each portal panel and sets .hx-playing on the card while the demo runs; the real panels stay in the
+   page for screen readers, and come back (with the normal tabs) as soon as someone uses a tab. The truck and the highlighted
+   route on the map (.rmap.hx-live) are drawn by the same timeline. */
+
+.hx-bargroup { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+.hx-toggle { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: #fff; color: var(--ink); cursor: pointer; }
+.hx-toggle:hover { border-color: var(--ink); }
+.hx-toggle[hidden] { display: none; }
+.hx-scene, .hx-ind, .hx-cursor { display: none; }
+
+/* while playing: the scene shows; the real panel content stays readable for screen readers but is visually hidden */
+.pp.hx-playing .pp__panel { position: relative; }
+.pp.hx-playing .pp__panel > :not(.hx-scene) { position: absolute !important; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.pp.hx-playing .hx-scene { display: block; }
+.pp.hx-playing .pp__panel[hidden] { display: block; visibility: hidden; }   /* phones too: one height for the whole loop */
+.pp.hx-playing .pp__tabs { position: relative; }
+.pp.hx-playing .pp__tabs [role=tab] { border-bottom-color: transparent; }
+.pp.hx-playing .hx-ind { display: block; position: absolute; left: 0; bottom: 0; height: 2px; background: var(--green); pointer-events: none; }
+.pp.hx-playing .hx-cursor { display: block; position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2; }
+.pp.hx-still .hx-cursor { display: none; }
+.hx-cursor__dot, .hx-cursor__ring { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%; }
+.hx-cursor__dot { background: rgba(255, 255, 255, .6); border: 2px solid var(--green-deep); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9), 0 2px 6px rgba(28, 33, 44, .25); }
+.hx-cursor__ring { border: 2px solid var(--green-deep); opacity: 0; }
+
+/* Book scene */
+.hx-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 84px; gap: 12px; }
+.hx-field { display: grid; gap: 6px; min-width: 0; }
+.hx-flabel { display: block; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.hx-input { display: flex; align-items: center; height: 46px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: #fff; font-size: 16px; color: var(--ink); white-space: nowrap; overflow: hidden; }
+.hx-field.is-active .hx-input { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+.hx-caret { display: inline-block; width: 1.5px; height: 20px; margin-left: 1px; background: var(--ink); opacity: 0; }
+.hx-rate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; padding: 12px 16px; border: 1px solid var(--line);
+  border-left: 3px solid var(--green); border-radius: var(--radius); }
+.hx-rate b { display: block; font-family: var(--display); font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.hx-rate .hx-rate__amt { color: var(--green); font-size: 24px; }
+.hx-bookrow { display: flex; align-items: center; justify-content: flex-end; gap: 16px; margin-top: 14px; }
+.hx-bookbtn { min-width: 110px; justify-content: center; pointer-events: none; }
+.hx-bookbtn.is-pressed { background: var(--green-hover); border-color: var(--green-hover); }
+.hx-booked, .hx-ready { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--green-deep); }
+.hx-check { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #fff; flex: 0 0 auto; }
+
+/* Track scene: the head never wraps (the badge keeps one width), so the card keeps one height through the loop */
+.hx-scene .pp__head { flex-wrap: nowrap; }
+.hx-badge { min-width: 9.6em; text-align: center; }
+
+/* Track scene: own dots and joining lines, lit by the timeline (--on 0..1) */
+.hx-time li::before, .hx-time li::after { content: none !important; }
+.hx-time .hx-dot { position: absolute; left: 0; top: 6px; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: #fff; }
+.hx-time .hx-dot::after { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; background: var(--green); opacity: var(--on, 0); transform: scale(calc(.4 + .6 * var(--on, 0))); }
+.hx-time .hx-line { position: absolute; left: 5px; top: 19px; bottom: -5px; width: 1px; background: var(--line); }
+.hx-time .hx-line::after { content: ""; position: absolute; left: -.5px; top: 0; bottom: 0; width: 2px; background: var(--green);
+  transform-origin: top; transform: scaleY(var(--fill, 0)); }
+.hx-time { padding-top: 14px; }
+.hx-time li { padding-bottom: 10px; }
+.hx-time li > div { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+.hx-time li > div > b { display: inline; }
+.hx-time li > div > span { display: inline; }
+.hx-time .pp-time__state { color: var(--ink); }
+.hx-time li.is-lit .pp-time__state { color: var(--green-deep); }
+
+/* Documents and Invoices scenes */
+.hx-badges { display: inline-grid; }
+.hx-badges > .pp-badge { grid-area: 1 / 1; min-width: 112px; text-align: center; }
+.hx-paid { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* map while the demo runs: one truck dot (the SMIL dots rest), the Midtown route highlighted */
+.rmap.hx-live .m-dot { display: none; }
+.rmap.hx-live .rmap-toast { animation: none; }
+.rmap__svg .hx-route { fill: none; stroke: var(--green); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; opacity: 0; }
+.rmap__svg .hx-truck { fill: var(--green-deep); stroke: #fff; stroke-width: 1.6; opacity: 0; }
+.rmap.hx-live .m-stop.hx-reached { fill: var(--green); }
+.rmap:not(.hx-live) :is(.hx-route, .hx-truck) { display: none; }
+.rmap:not(.hx-live) .rmap__foot { visibility: hidden; }   /* demo stopped: the Delivered notice sits where the truck line was */
+
+@media (max-width: 640px) {
+  .hx-fields { grid-template-columns: minmax(0, 1fr) 96px; }
+  .hx-field--o, .hx-field--d { grid-column: 1 / -1; }
+  .hx-rate { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 12px 14px; }
+  .hx-rate > div:first-child { grid-column: 1 / -1; }
+  .hx-bookrow { flex-wrap: wrap; justify-content: space-between; }
+  .pp__bar { gap: 8px; padding-right: 10px; }
+  .pp__sample-more { display: none; }   /* "Sample" on phones, so the bar stays on one line */
+}

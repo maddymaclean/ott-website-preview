@@ -1,0 +1,87 @@
+/* Qualification page only (loaded after css/ott-format.css). */
+
+/* spec rows: title + intro on the left, a ruled definition table on the right (procurement reads it like a data sheet) */
+.spec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--s-5) clamp(32px, 4.4vw, 72px); align-items: start; }
+@media (max-width: 960px) { .spec { grid-template-columns: 1fr; } }
+.spec__title { font-size: clamp(34px, 3.6vw, 52px); font-weight: 600; line-height: 1.04; letter-spacing: -.005em; }   /* the standard .h2 size (Maddy, Nov 23) */
+.spec__head p { margin-top: var(--gap-title); max-width: 52ch; }
+.spec-table { margin: 0; border-top: 1px solid var(--line-strong); }
+.spec-table > div { display: grid; grid-template-columns: minmax(150px, 0.8fr) minmax(0, 2fr); gap: 4px 24px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.section--grey .spec-table > div { border-bottom-color: var(--line-strong); }
+.spec-table dt { font-size: 15px; font-weight: 600; color: var(--ink); padding-top: 2px; }
+.spec-table dd { margin: 0; font-size: 17px; color: var(--text); }
+.spec-table dd strong { color: var(--ink); }
+.spec-table a, .spec__note a { color: var(--green); font-weight: 600; text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px; }
+.spec-table a:hover, .spec__note a:hover { text-decoration-color: var(--ink); }
+@media (max-width: 560px) { .spec-table > div { grid-template-columns: 1fr; } }
+.status { margin-left: 8px; font-size: 14px; font-weight: 600; color: var(--green-deep); }
+.status::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 8px 0 0; vertical-align: middle; background: var(--green); }
+.status--plan { color: var(--text); }
+.status--plan::before { background: var(--line-strong); }
+.spec__prose { max-width: 70ch; }
+.spec__note { grid-column: 1 / -1; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line-strong); font-size: 15px; line-height: 1.55; max-width: 120ch; }
+
+/* ---------- Nov 20 inner-pages pass ---------- */
+/* hero: copy left, the packet checklist as a white crisp panel right (1024px+) */
+@media (min-width: 1024px) {
+  .hero .q-hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(40px, 5vw, 80px); align-items: center; }
+}
+.q-docs { width: 100%; border-color: #fff; }
+@media (max-width: 1023px) { .q-docs { max-width: 560px; margin-top: var(--s-6); } }
+.q-docs__date { padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+.q-docs__list { padding: var(--s-2) var(--s-5) var(--s-3); }
+.q-docs__list li { position: relative; padding: 11px 0 11px 34px; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.45; color: var(--ink); }
+.q-docs__list li:last-child { border-bottom: 0; }
+.q-docs__list li::before { content: ""; position: absolute; left: 0; top: 13px; width: 18px; height: 18px; border-radius: var(--radius); background: var(--green-pale); box-shadow: inset 0 0 0 1px var(--green); }
+.q-docs__list li::after { content: ""; position: absolute; left: 6px; top: 16px; width: 5px; height: 9px; border-right: 2px solid var(--green-deep); border-bottom: 2px solid var(--green-deep); transform: rotate(45deg); }
+
+/* photos in the packet panel and beside the commodity copy */
+.q-photo { aspect-ratio: 3 / 2; width: 100%; }
+/* desktop: photo beside the copy, taking exactly the copy's height (absolutely placed image, min 300px), like .split--photo */
+@media (min-width: 961px) {
+  .spec--photo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: stretch; }
+  .spec--photo .q-photo--side { order: 2; aspect-ratio: auto; align-self: stretch; min-height: 300px; }
+  .spec--photo .q-photo--side img { position: absolute; inset: 0; }
+}
+.spec__body .spec__prose { margin-top: var(--gap-title); }
+@media (max-width: 960px) { .spec--photo { grid-template-columns: 1fr; } .spec--photo .q-photo--side { order: 0; aspect-ratio: 3 / 2; } }
+
+/* identity: a ruled grid of fact cells, numbers in Inter Tight */
+.id-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 2px solid var(--green); }
+.id-grid > div { min-width: 0; padding: var(--s-4) var(--s-5) var(--s-4) 0; border-bottom: 1px solid var(--line-strong); }
+.id-grid__wide { grid-column: span 2; }
+.id-grid dt { font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--green-deep); }
+.id-grid dd { margin: 4px 0 0; font-size: 17px; line-height: 1.45; color: var(--ink); }
+.id-grid__num dd { font-family: var(--display); font-size: 28px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.id-grid__num dd span { font-family: var(--font); font-size: 16px; font-weight: 400; }
+@media (max-width: 640px) { .id-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .id-grid__wide { grid-column: 1 / -1; } }
+
+/* insurance: 2 x 2 figure cells (big ink figure on a 2px green rule) */
+.ins-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-6); margin: 0; }
+.ins-grid > div { min-width: 0; padding-top: var(--s-4); border-top: 2px solid var(--green); }
+.ins-grid dt { font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--green-deep); }
+.ins-grid dd { margin: var(--s-2) 0 0; font-size: 16px; line-height: 1.45; color: var(--ink); }
+.ins-grid dd b { display: block; margin-bottom: 4px; font-family: var(--display); font-size: clamp(30px, 2.6vw, 40px); font-weight: 600; line-height: 1.05; letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
+@media (max-width: 420px) { .ins-grid { grid-template-columns: 1fr; } }
+
+/* EDI: the four live transaction sets as cells, then the rest as the ruled table */
+.edi { min-width: 0; }
+.edi-sets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 var(--s-6); border: 1px solid var(--line-strong); border-top: 3px solid var(--green); border-radius: var(--radius); background: #fff; }
+.edi-sets > div { min-width: 0; padding: var(--s-4) var(--s-4) var(--s-4); }
+.edi-sets > div + div { border-left: 1px solid var(--line); }
+.edi-sets dt { font-size: 15px; font-weight: 600; color: var(--ink); }
+.edi-sets dt b { display: block; margin-top: 2px; font-family: var(--display); font-size: 34px; font-weight: 600; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--green); }
+.edi-sets dd { margin: 6px 0 0; font-size: 16px; line-height: 1.4; color: var(--ink); }
+.edi-sets .status { display: block; margin: 6px 0 0; }
+@media (max-width: 640px) { .edi-sets { grid-template-columns: repeat(2, minmax(0, 1fr)); } .edi-sets > div:nth-child(3) { border-left: 0; } .edi-sets > div:nth-child(n + 3) { border-top: 1px solid var(--line); } }
+
+/* performance (the page's one feature section): two key figures in white frames, then the method rows */
+.perf { min-width: 0; }
+.perf-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); margin: 0 0 var(--s-6); }
+.perf-figs .frame { min-width: 0; padding: var(--s-5); background: #fff; }
+.perf-figs dt { font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--green-deep); }
+.perf-figs dd { margin: var(--s-2) 0 0; font-size: 16px; line-height: 1.45; color: var(--ink); }
+.perf-figs dd b { display: block; margin-bottom: 6px; font-family: var(--display); font-size: clamp(40px, 3.6vw, 56px); font-weight: 600; line-height: 1; letter-spacing: -.01em; color: var(--green); white-space: nowrap; }
+@media (max-width: 520px) { .perf-figs { grid-template-columns: 1fr; } }
+.section--feature .spec-table > div, .section--feature .spec-table { border-color: var(--line-strong); }
+.section--feature .spec__note a { color: var(--green-deep); }

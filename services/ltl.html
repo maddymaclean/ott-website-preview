@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Redirecting… | On Time Trucking</title><link rel="canonical" href="https://www.ontimetrucking.com/services"/><meta http-equiv="refresh" content="0; url=/ott-website-preview/services.html#ltl"/><script>location.replace('/ott-website-preview/services.html#ltl');</script></head><body><p style="font-family:sans-serif;padding:2rem">This page has moved to <a href="/ott-website-preview/services.html#ltl">/services#ltl</a>.</p><!-- preview-note -->
+<div id="ott-wip" role="note" aria-label="Preview notice">
+  <p class="ott-wip__text"><b>Preview, work in progress.</b> <span class="ott-wip__more">This redesign still needs a good amount of work. Forms are in test mode and send nothing.</span></p>
+  <button type="button" class="ott-wip__hide" aria-label="Hide this preview note">Hide</button>
+</div>
+<style>
+#ott-wip{display:none!important} /* Maddy, Nov 23: note box removed; forms stay in test mode below */
+#ott-wip{position:fixed;right:16px;bottom:16px;z-index:99990;max-width:340px;box-sizing:border-box;background:#fff;color:#1C212C;
+  border:1px solid #E3E7EC;border-top:3px solid #2E7D4F;border-radius:6px;padding:12px 14px;box-shadow:0 8px 24px rgba(28,33,44,.14);
+  font:400 14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;gap:12px;align-items:flex-start;transition:bottom .15s}
+#ott-wip .ott-wip__text{margin:0;flex:1}
+#ott-wip b{font-weight:600}
+#ott-wip .ott-wip__hide{flex:none;font:600 13px/1 Inter,system-ui,sans-serif;color:#1C212C;background:#fff;border:1px solid #E3E7EC;
+  border-radius:4px;padding:6px 10px;cursor:pointer}
+#ott-wip .ott-wip__hide:hover{border-color:#2E7D4F;color:#2E7D4F}
+#ott-wip .ott-wip__hide:focus-visible{outline:2px solid #2E7D4F;outline-offset:2px}
+#ott-wip.is-pill{max-width:none;border-radius:999px;padding:5px 5px 5px 12px;align-items:center;gap:10px;border-top-width:1px;white-space:nowrap}
+#ott-wip.is-pill .ott-wip__text::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2E7D4F;margin-right:8px;vertical-align:1px}
+#ott-wip.is-pill .ott-wip__more{display:none}
+#ott-wip.is-pill .ott-wip__text{cursor:pointer}
+#ott-wip.is-pill .ott-wip__hide{border-radius:999px;padding:5px 10px}
+@media (max-width:640px){#ott-wip{right:8px;bottom:8px;left:auto;max-width:calc(100vw - 16px)}}
+@media print{#ott-wip{display:none}}
+</style>
+<script>
+(function(){
+  var KEY="ott-preview-note-hidden", n=document.getElementById("ott-wip");
+  if(!n)return;
+  try{if(localStorage.getItem(KEY)==="1"){n.remove();return;}}catch(e){}
+  var phone=window.matchMedia("(max-width:640px)"), expanded=false, base=0;
+  n.querySelector(".ott-wip__hide").addEventListener("click",function(){
+    n.remove();try{localStorage.setItem(KEY,"1")}catch(e){}
+  });
+  n.querySelector(".ott-wip__text").addEventListener("click",function(){
+    if(n.classList.contains("is-pill")){expanded=true;n.classList.remove("is-pill");place();}
+  });
+  function hits(r){
+    /* controls anywhere, plus links and text in the closing band and footer (so the copyright line stays readable) */
+    var els=document.querySelectorAll("a.btn,button,.btn,input:not([type=hidden]),select,textarea,[role=tab],a[href],"+
+      ".cta-band p,.cta-band h2,footer p,footer li,footer h2,footer h3,footer span,footer small"), i, b;
+    for(i=0;i<els.length;i++){
+      if(n.contains(els[i]))continue;
+      b=els[i].getBoundingClientRect();
+      if(!b.width||!b.height)continue;
+      if(b.right>r.left-4&&b.left<r.right+4&&b.bottom>r.top-4&&b.top<r.bottom+4)return true;
+    }
+    return false;
+  }
+  var raf=0;  /* a timer, not requestAnimationFrame: rAF stalls in background tabs and would leave raf set */
+  function place(){
+    if(!n.isConnected)return;
+    n.style.bottom="";n.style.top="";n.style.visibility="";
+    n.classList.toggle("is-pill",phone.matches&&!expanded);
+    if(!hits(n.getBoundingClientRect()))return;
+    if(!n.classList.contains("is-pill")){n.classList.add("is-pill");if(!hits(n.getBoundingClientRect()))return;}
+    /* still over a control: lift the pill a little; if nothing near the corner is clear (a list of links, a form),
+       step out of the way until the next scroll rather than cover it */
+    var start=phone.matches?8:16, y=start;
+    while(y<window.innerHeight*0.4){
+      y+=8;n.style.bottom=y+"px";
+      if(!hits(n.getBoundingClientRect()))return;
+    }
+    /* then try just under the sticky header (top-right) */
+    var hd=document.querySelector("header"), hb=hd?Math.max(0,hd.getBoundingClientRect().bottom):0, t=hb+8;
+    n.style.bottom="auto";
+    while(t<hb+8+window.innerHeight*0.25){
+      n.style.top=t+"px";
+      if(!hits(n.getBoundingClientRect()))return;
+      t+=8;
+    }
+    n.style.top="";n.style.bottom=start+"px";n.style.visibility="hidden";
+  }
+  var last=0;
+  function sched(){  /* run at once (at most every 80ms), plus one trailing run after scrolling stops */
+    var now=Date.now();
+    clearTimeout(raf);raf=0;
+    if(now-last>80){last=now;place();}
+    raf=setTimeout(function(){last=Date.now();place();},120);
+  }
+  addEventListener("scroll",sched,{passive:true});addEventListener("resize",sched);
+  if(phone.addEventListener)phone.addEventListener("change",function(){expanded=false;sched();});
+  addEventListener("load",sched);document.fonts&&document.fonts.ready.then(sched);
+  setTimeout(sched,700);setTimeout(sched,2000);
+  if(window.ResizeObserver)new ResizeObserver(sched).observe(document.body);
+  place();
+})();
+/* Test mode: a POST form that the page's own code didn't handle stops here (nothing is sent). */
+addEventListener("submit",function(e){
+  var f=e.target;
+  if(e.defaultPrevented||!f||(f.getAttribute("method")||"get").toLowerCase()!=="post")return;
+  e.preventDefault();
+  var m=f.querySelector(".ott-wip-sent");
+  if(!m){m=document.createElement("p");m.className="ott-wip-sent";m.setAttribute("role","status");
+    m.style.cssText="margin:12px 0 0;font:500 14px/1.45 Inter,system-ui,sans-serif;color:#1C212C";f.appendChild(m);}
+  m.textContent="Preview: this form is in test mode, so nothing was sent.";
+});
+</script>
+</body></html>

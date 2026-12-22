@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Reference | On Time Trucking Developer Docs</title>
+<meta name="description" content="On Time Trucking REST API: rate quotes, booking, shipment details, live tracking, and document retrieval. Bearer-token auth, scoped keys, RFC 7807 errors, per-client rate limits. Public reference + machine-readable OpenAPI 3.1 spec.">
+<meta name="robots-src" content="noindex">
+<link rel="canonical" href="https://www.ontimetrucking.com/technology/api">
+<link rel="icon" href="/ott-website-preview/v32/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/ott-website-preview/v32/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/ott-website-preview/v32/favicon-512.png" sizes="512x512" type="image/png">
+<link rel="icon" href="/ott-website-preview/v32/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/ott-website-preview/v32/apple-touch-icon.png">
+<link rel="preload" href="/ott-website-preview/fonts/inter/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ott-website-preview/fonts/inter/intertight-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ott-website-preview/css/ott-format.css?v=13">
+<link rel="stylesheet" href="/ott-website-preview/css/api.css?v=10">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/ott-website-preview/js/ott-format.js?v=2" defer></script>
+</head>
+<body class="api" data-nav="technology">
+<!-- partial:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="site-header__inner">
+    <a class="brand" href="/ott-website-preview/" aria-label="On Time Trucking home"><img src="/ott-website-preview/v32/ott-logo.png" alt="On Time Trucking" width="428" height="275"></a>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <div class="nav__item" data-nav="services">
+        <button class="nav__top" type="button" aria-expanded="false" aria-controls="dd-services">Services</button>
+        <div class="dd" id="dd-services">
+          <div class="dd__links" style="--rows:5">
+            <a href="/ott-website-preview/services.html#ltl"><span class="nowrap">Tri-State</span> LTL</a>
+            <a href="/ott-website-preview/services.html#final-mile">Final Mile and White Glove</a>
+            <a href="/ott-website-preview/services.html#ftl"><span class="nowrap">Full-Truckload</span></a>
+            <a href="/ott-website-preview/services.html#warehousing">Warehousing and <span class="nowrap">Cross-Dock</span></a>
+            <a href="/ott-website-preview/services.html#brokerage">Specialty Brokerage</a>
+            <a href="/ott-website-preview/services.html#hazmat">Hazmat and <span class="nowrap">High-Security</span></a>
+            <a href="/ott-website-preview/services.html#life-sciences">Life Sciences Logistics</a>
+            <a href="/ott-website-preview/services.html#international">International</a>
+            <a class="dd__all" href="/ott-website-preview/services.html">See all services &rarr;</a>
+          </div>
+          <div class="dd__card"><strong>Get an instant quote</strong><span>A live LTL estimate in seconds.</span><a class="pill" href="/ott-website-preview/quote.html">Get a Quote</a></div>
+        </div>
+      </div>
+      <div class="nav__item" data-nav="industries">
+        <button class="nav__top" type="button" aria-expanded="false" aria-controls="dd-industries">Industries</button>
+        <div class="dd" id="dd-industries">
+          <div class="dd__links">
+            <a href="/ott-website-preview/industries.html#building-products">Building Products</a>
+            <a href="/ott-website-preview/industries.html#specialty-food">Specialty Food</a>
+            <a href="/ott-website-preview/industries.html#industrial-hvac">Industrial and HVAC</a>
+            <a href="/ott-website-preview/industries/brokerage-verticals.html#life-sciences">Life Sciences and Pharma</a>
+            <a href="/ott-website-preview/industries/brokerage-verticals.html#semiconductors">Semiconductors</a>
+            <a class="dd__all" href="/ott-website-preview/industries.html">See all industries &rarr;</a>
+          </div>
+          <div class="dd__card"><strong>One quote screen for every industry</strong><span>Same quote screen, same dispatch, one bill.</span><a class="pill" href="/ott-website-preview/quote.html">Get a Quote</a></div>
+        </div>
+      </div>
+      <div class="nav__item" data-nav="technology">
+        <button class="nav__top" type="button" aria-expanded="false" aria-controls="dd-technology">Technology</button>
+        <div class="dd" id="dd-technology">
+          <div class="dd__links">
+            <a href="/ott-website-preview/technology.html">On Time Connect</a>
+            <a href="/ott-website-preview/technology/tools.html">Shipping Resources</a>
+            <a href="/ott-website-preview/technology/api.html">API Docs</a>
+          </div>
+          <div class="dd__card"><strong>Track a shipment</strong><span>Look up any load by its PRO number.</span><a class="pill" href="/ott-website-preview/track.html">Track</a></div>
+        </div>
+      </div>
+      <div class="nav__item" data-nav="insights">
+        <button class="nav__top" type="button" aria-expanded="false" aria-controls="dd-insights">Insights</button>
+        <div class="dd" id="dd-insights">
+          <div class="dd__links">
+            <a href="/ott-website-preview/insights.html">Freight Insights</a>
+            <a href="/ott-website-preview/blog.html">Blog</a>
+          </div>
+          <div class="dd__card"><strong>Our lane data</strong><span><span class="nowrap">Next-day</span> on-time rates by <span class="nowrap">tri-state</span> corridor.</span><a class="pill" href="/ott-website-preview/insights.html">See the data</a></div>
+        </div>
+      </div>
+      <div class="nav__item nav__item--company" data-nav="company">
+        <button class="nav__top" type="button" aria-expanded="false" aria-controls="dd-company">Company</button>
+        <div class="dd" id="dd-company">
+          <div class="dd__group">
+            <span class="dd__label">Who we are</span>
+            <div class="dd__links">
+              <a href="/ott-website-preview/about.html">About On Time</a>
+              <a href="/ott-website-preview/about.html#story">Our Story</a>
+              <a href="/ott-website-preview/about.html#family">Beyond the <span class="nowrap">Tri-State</span></a>
+            </div>
+          </div>
+          <div class="dd__group">
+            <span class="dd__label">Work with us</span>
+            <div class="dd__links">
+              <a href="/ott-website-preview/drivers.html">For Drivers</a>
+              <a href="/ott-website-preview/careers.html">Careers</a>
+              <a href="/ott-website-preview/carriers.html">Carrier Partners</a>
+              <a href="/ott-website-preview/qualification.html">Carrier Qualification</a>
+            </div>
+          </div>
+          <div class="dd__card"><strong>Since 1983</strong><span><span class="nowrap">Family-owned</span>, running the <span class="nowrap">tri-state</span> every day.</span><a class="pill" href="/ott-website-preview/about.html">Our story</a></div>
+        </div>
+      </div>
+      <div class="mobile-links mobile-only">
+        <a href="/ott-website-preview/portal/login">Sign in</a>
+        <a href="/ott-website-preview/portal/signup">Sign up</a>
+        <a href="/ott-website-preview/track.html">Track</a>
+        <a class="phone" href="tel:8002484630">24/7 dispatch (800) 248-4630</a>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <a class="text-link phone-link" href="tel:8002484630" aria-label="24/7 dispatch, (800) 248-4630">(800) 248-4630</a>
+      <a class="text-link hide-mid" href="/ott-website-preview/portal/login">Sign in</a>
+      <a class="text-link hide-mid" href="/ott-website-preview/portal/signup">Sign up</a>
+      <a class="btn btn--outline btn--sm hide-sm" href="/ott-website-preview/track.html">Track</a>
+      <a class="btn btn--green btn--sm" href="/ott-website-preview/quote.html">Get a Quote</a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- /partial:header -->
+<main id="main" tabindex="-1">
+
+  <section class="hero api-hero" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <div class="api-hero__copy">
+        <span class="eyebrow">Developer platform</span>
+        <h1 class="h1" id="hero-title">Build freight workflows <em>without leaving your system.</em></h1>
+        <p class="hero__lead">Our REST API lets you quote, book, retrieve, and track OTT shipments directly from your systems. It uses JSON, Bearer-token authentication, and standard error responses that are easy to debug. Read the docs, download the spec, and start building.</p>
+        <div class="btn-row"><a class="btn btn--green" href="/ott-website-preview/portal/api-access">Get an API key</a><a class="btn btn--outline" href="/ott-website-preview/api/openapi.json">OpenAPI 3.1 JSON</a></div>
+        <div class="api-hero-tools">
+          <button type="button" class="api-ai-copy" data-copy-ai aria-live="polite">Copy for AI</button>
+          <a href="/ott-website-preview/technology/api.md" target="_blank" rel="noopener noreferrer">View as Markdown</a>
+        </div>
+        <div class="trust api-trust"><span>Protocol: REST, JSON, HTTPS</span><span>Authentication: Bearer API key</span></div>
+      </div>
+      <!-- Request / response at a glance: the "Create a quote" sample from #create-quote below, trimmed (same values) -->
+      <div class="panel api-demo" role="group" aria-label="Sample request and response">
+        <p class="panel__head"><span class="api-demo__ep"><span class="method method--post">POST</span><code class="endpoint__path">/quotes</code></span><span class="api-demo__ok">201 Created</span></p>
+        <div class="code api-demo__code">
+          <p class="api-demo__label">Request</p>
+<pre><code>{
+  "originZip": "11735",
+  "destZip": "10001",
+  "weightLbs": 500,
+  "pieces": 1,
+  "freightClass": "100"
+}</code></pre>
+          <p class="api-demo__label">Response</p>
+<pre><code>{
+  "quoteId": "qt_3Fa9c2",
+  "options": [{
+    "carrierName": "TForce Freight",
+    "totalUSD": 312.40,
+    "transitDays": 2
+  }]
+}</code></pre>
+        </div>
+        <p class="panel__foot"><a class="arrow-link" href="#create-quote">Create a quote reference</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="api-status"><div class="container api-status__inner"><p><b>API v1.2, Public reference</b></p><p>Verified against route handlers, August 2026</p></div></div>
+
+  <div class="container api-layout">
+    <aside class="api-side" aria-label="API reference contents">
+      <nav class="api-toc" aria-labelledby="toc-title">
+        <p class="api-toc__title" id="toc-title">On this page</p>
+        <ul><li><a href="#overview">Overview</a></li><li><a href="#authentication">Authentication</a></li><li><a href="#workflow">Integration flow</a></li><li><a href="#endpoints">Endpoint directory</a></li><li><a class="mono" href="#create-quote">POST /quotes</a></li><li><a class="mono" href="#get-quote">GET /quotes<wbr>/{id}</a></li><li><a class="mono" href="#book-quote">POST /quotes<wbr>/{id}<wbr>/book</a></li><li><a class="mono" href="#get-shipment">GET /shipments<wbr>/{pro}</a></li><li><a class="mono" href="#track-shipment">GET /shipments<wbr>/{pro}<wbr>/tracking</a></li><li><a class="mono" href="#get-document">GET /shipments<wbr>/{pro}<wbr>/documents<wbr>/{type}</a></li><li><a href="#accessorials">Accessorial codes</a></li><li><a href="#errors">Errors</a></li><li><a href="#rate-limits">Rate limits</a></li><li><a href="#changelog">Changelog</a></li></ul>
+      </nav>
+    </aside>
+    <article class="api-doc">
+      <details class="api-toc-mobile">
+        <summary>Table of contents</summary>
+        <ul><li><a href="#overview">Overview</a></li><li><a href="#authentication">Authentication</a></li><li><a href="#workflow">Integration flow</a></li><li><a href="#endpoints">Endpoint directory</a></li><li><a class="mono" href="#create-quote">POST /quotes</a></li><li><a class="mono" href="#get-quote">GET /quotes<wbr>/{id}</a></li><li><a class="mono" href="#book-quote">POST /quotes<wbr>/{id}<wbr>/book</a></li><li><a class="mono" href="#get-shipment">GET /shipments<wbr>/{pro}</a></li><li><a class="mono" href="#track-shipment">GET /shipments<wbr>/{pro}<wbr>/tracking</a></li><li><a class="mono" href="#get-document">GET /shipments<wbr>/{pro}<wbr>/documents<wbr>/{type}</a></li><li><a href="#accessorials">Accessorial codes</a></li><li><a href="#errors">Errors</a></li><li><a href="#rate-limits">Rate limits</a></li><li><a href="#changelog">Changelog</a></li></ul>
+      </details>
+<section id="overview" class="api-sec"><p class="eyebrow">Start here</p><h2 class="api-h2">Overview</h2><div class="api-body"><p>The OTT API follows the shipment from quote to delivery. You can create a quote, book an available option, and then retrieve and track the shipment.</p><p>Your account can only see its own shipment records, so your data stays separate.</p><dl class="facts"><div><dt class="facts__label">Base URL</dt><dd class="facts__value ott-baseurl">https://<wbr/>www.ontimetrucking.com<wbr/>/api/v1</dd></div><div><dt class="facts__label">Machine-readable contract</dt><dd class="facts__value"><a class="text-link" href="/ott-website-preview/api/openapi.json">/api/openapi.json</a></dd></div></dl><aside class="note"><p class="note__title">What the API returns</p><div class="note__body">Every response includes the total price, transit time, shipment status, and shipment details. You won’t have to sort through rate tables or add up extra charges yourself.</div></aside></div></section><section id="authentication" class="api-sec"><p class="eyebrow">Step 1</p><h2 class="api-h2">Authenticate every request</h2><div class="api-body"><p>Use your API key as a Bearer token over HTTPS. You can create a key in the <a class="text-link" href="/ott-website-preview/portal/api-access">portal under API Access</a>. Keys start with <code>ott_live_</code> and are shown only once when they are created, so copy yours right away. You can keep up to two keys active at a time, so you can rotate them without any downtime.</p><div class="code"><div class="code__head"><span class="code__label">HTTP header</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>Authorization: Bearer $OTT_KEY</code></pre></div><div class="table-wrap"><table class="api-table"><thead><tr><th>Scope</th><th>Grants</th></tr></thead><tbody><tr><td class="mono">quote:read</td><td>Create and retrieve your own rate quotes (runs the live carrier rate-shop).</td></tr><tr><td class="mono">shipment:read</td><td>Retrieve shipment details by PRO.</td></tr><tr><td class="mono">shipment:write</td><td>Book an eligible saved quote and request pickup (live carrier booking).</td></tr><tr><td class="mono">tracking:read</td><td>Retrieve live tracking status and events by PRO.</td></tr></tbody></table></div><p>Your API key automatically uses the permissions assigned to your account. You do not choose permissions when creating a key. Any changes to your account permissions apply to existing keys immediately. API keys can only access the features your account has been granted. If you try to access something you do not have permission to use, the API returns a <code>403 insufficient_scope</code> error and identifies the missing permission.</p></div></section><section id="workflow" class="api-sec"><p class="eyebrow">Step 2</p><h2 class="api-h2">Follow the integration flow</h2><div class="api-body"><ol class="flow"><li><span class="flow__num">01</span><h3 class="flow__title">Quote</h3><p>Send the lane and freight details.</p></li><li><span class="flow__num">02</span><h3 class="flow__title">Book</h3><p>Turn an eligible quote into a shipment.</p></li><li><span class="flow__num">03</span><h3 class="flow__title">Retrieve</h3><p>Read the shipment using its PRO.</p></li><li><span class="flow__num">04</span><h3 class="flow__title">Track</h3><p>Poll the live event timeline.</p></li></ol><div class="code"><div class="code__head"><span class="code__label">Your first quote</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>curl -X POST https://www.ontimetrucking.com/api/v1/quotes \
+  -H &quot;Authorization: Bearer $OTT_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;originZip&quot;: &quot;11735&quot;,
+    &quot;destZip&quot;: &quot;10001&quot;,
+    &quot;weightLbs&quot;: 500,
+    &quot;pieces&quot;: 1,
+    &quot;freightClass&quot;: &quot;100&quot;,
+    &quot;accessorials&quot;: [&quot;LIFD&quot;, &quot;RESD&quot;]
+  }&#x27;</code></pre></div><aside class="note"><p class="note__title">X-Request-Id — keep it for support</p><div class="note__body">Every response (success or error) returns an <code>X-Request-Id</code> header — a unique id for that one call, mirrored in our logs. On errors it&#x27;s also in the body as <code>requestId</code>. Give it to support and we can pull up your exact request. Never email your API key.</div></aside></div></section><section id="endpoints" class="api-sec"><p class="eyebrow">Reference</p><h2 class="api-h2">Endpoint directory</h2><div class="api-body"><div class="dir"><a href="#create-quote" class="dir__row"><span class="method method--post">POST</span><code class="endpoint__path">/quotes</code><span class="dir__desc">Price a shipment and get transit days for every eligible carrier option.</span></a><a href="#get-quote" class="dir__row"><span class="method">GET</span><code class="endpoint__path">/quotes<wbr>/{id}</code><span class="dir__desc">Fetch one saved quote by its API quote ID or visible carrier quote number.</span></a><a href="#book-quote" class="dir__row"><span class="method method--post">POST</span><code class="endpoint__path">/quotes<wbr>/{id}<wbr>/book</code><span class="dir__desc">Create the BOL, assign a PRO, and request pickup in one idempotent call.</span></a><a href="#get-shipment" class="dir__row"><span class="method">GET</span><code class="endpoint__path">/shipments<wbr>/{pro}</code><span class="dir__desc">Read shipment details using its carrier PRO number.</span></a><a href="#track-shipment" class="dir__row"><span class="method">GET</span><code class="endpoint__path">/shipments<wbr>/{pro}<wbr>/tracking</code><span class="dir__desc">Read the current status and carrier event timeline.</span></a><a href="#get-document" class="dir__row"><span class="method">GET</span><code class="endpoint__path">/shipments<wbr>/{pro}<wbr>/documents<wbr>/{type}</code><span class="dir__desc">Download your shipment&#x27;s Bill of Lading (HTML), Proof of Delivery (PDF), or Invoice (PDF) by PRO.</span></a></div><p>There is no quote-list endpoint in v1. To retrieve a quote later, retain the <code>quoteId</code> returned by <code>POST /quotes</code>.</p><aside class="note"><p class="note__title">Shipment documents</p><div class="note__body">The <code>/shipments/{pro}/documents/{type}</code> endpoint lets you pull your own shipment&#x27;s paperwork by PRO: <code>bol</code> returns the On Time Trucking Bill of Lading as a printable HTML document, <code>pod</code> returns the carrier Proof of Delivery as a PDF once the shipment has been delivered, and <code>invoice</code> returns your On Time Trucking invoice as a PDF once the shipment is booked. These are the same documents available to you in the OTT portal on each shipment. All are customer-facing only — they never contain carrier cost or margin.</div></aside></div></section><section id="create-quote" class="api-sec"><div><div class="endpoint"><span class="method method--post">POST</span><code class="endpoint__path">/quotes</code></div><h2 class="api-h2">Create a rate quote</h2><p class="api-summary">Price a shipment and get transit days for every eligible carrier option.</p><p class="scope">Required scope <code class="scope__code">quote:read</code></p></div><div class="api-body"><div class="table-wrap"><table class="api-table"><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td class="mono">originZip</td><td class="mono">string, required</td><td>Origin postal code (US, Canada, or Mexico).</td></tr><tr><td class="mono">destZip</td><td class="mono">string, required</td><td>Destination postal code (US, Canada, or Mexico).</td></tr><tr><td class="mono">originCountry / destCountry</td><td class="mono">US, CA, MX</td><td>Optional; each defaults to US.</td></tr><tr><td class="mono">weightLbs</td><td class="mono">number, 1–30,000</td><td>Total weight for the flat single-commodity path. Legacy: the flat body can&#x27;t carry dimensions — prefer commodities[].</td></tr><tr><td class="mono">pieces</td><td class="mono">integer, 1–1,000</td><td>Handling-unit or pallet count; defaults to 1.</td></tr><tr><td class="mono">freightClass</td><td class="mono">string</td><td>NMFC freight class used for rating; defaults to 100.</td></tr><tr><td class="mono">nmfc</td><td class="mono">string, max 30</td><td>Optional single-commodity item number. Prints on the BOL; does not affect price.</td></tr><tr><td class="mono">commodities[]</td><td class="mono">array, max 30, recommended</td><td>Per-line items (see below) — the canonical, recommended request shape. When present, becomes the rating source of truth.</td></tr><tr><td class="mono">commodities[].dimsIn</td><td class="mono">object, REQUIRED</td><td>Per-line dimensions in inches: { length, width, height }. Now required for accurate rating (carriers re-rate on measured size). Compatibility aliases dims and dimensions are accepted. All three values are required together; any side over 336&quot; (28 ft) is refused (422). A request missing dimensions is refused with 422.</td></tr><tr><td class="mono">ratingMode</td><td class="mono">STANDARD, VOLUME</td><td>Optional; defaults to STANDARD (class-based LTL). Use VOLUME to force spot rating for a large load — priced off linear feet, not freight class. You don&#x27;t have to set it: OTT auto-runs a spot quote per carrier when a load trips that carrier&#x27;s cubic-capacity rule (TForce Item 575: 750+ cu ft and under 6 lb/cu ft).</td></tr><tr><td class="mono">linearFeet</td><td class="mono">number, 8–28</td><td>Required when ratingMode is VOLUME: the trailer floor space the freight occupies, in linear feet. Ignored for STANDARD.</td></tr><tr><td class="mono">accessorials[]</td><td class="mono">string[], max 20</td><td>Optional OTT service codes or documented friendly labels (see Accessorial codes). Unknown, blank, or malformed values return 422.</td></tr></tbody></table></div><aside class="note"><p class="note__title">Multi-commodity requests</p><div class="note__body">When <code>commodities[]</code> is present, it becomes the rating source of truth: OTT totals the line weights and pieces and rates each line with its own freight class. The top-level <code>weightLbs</code>/<code>pieces</code>/<code>freightClass</code> become optional aggregates. Max 30 lines; the complete shipment must stay at or below 30,000 lb.</div></aside><aside class="note"><p class="note__title">Where dimensions go (and the 336&quot; limit)</p><div class="note__body"><ul class="dash-list"><li>Dimensions live <strong>only</strong> inside <code>commodities[]</code>. The canonical request field is the per-line <code>dimsIn</code> object with keys <code>{ length, width, height }</code> in inches. The flat top-level body has no dimensions field.</li><li><strong>Compatibility aliases:</strong> <code>dims</code> and <code>dimensions</code> are also accepted on each commodity and normalized to <code>dimsIn</code>. Send one block, or matching values if more than one is present. Conflicting, partial, null, or misspelled dimension blocks return <code>422</code> with exact field corrections.</li><li>Watch the key names: the request uses <code>dimsIn.length</code>, while the <code>GET /shipments/{pro}</code> response returns <code>dims.lengthIn</code>. They are deliberately different — sending <code>length</code>/<code>lengthIn</code> at the wrong level, or the response shape on a request, is rejected with <code>422</code> naming the offending field.</li><li>Dimensions are optional (you can rate by freight class alone), but when supplied every side must be <strong>336&quot; (28 ft) or under</strong> — anything larger returns <code>422</code> before any carrier call. Loads up to that ceiling are rated online, with per-carrier extreme-length handling applied where it applies.</li></ul></div></aside><aside class="note"><p class="note__title">Volume &amp; spot rating (large / multi-pallet loads)</p><div class="note__body"><ul class="dash-list"><li>For a large load, set <code>ratingMode</code> to <code>&quot;VOLUME&quot;</code> and include <code>linearFeet</code> (8–28) — the trailer floor space the freight occupies. Volume/spot loads price off linear feet, not freight class.</li><li><strong>Big, light loads auto-spot per carrier.</strong> There is no pallet-count rule. OTT computes each shipment&#x27;s total cube and density and, for every carrier, runs a spot/volume quote only when the load trips that carrier&#x27;s published cubic-capacity rule (TForce Item 575: 750 cu ft or more <em>and</em> under 6 lb/cu ft). One carrier may spot while another rates the same load as standard LTL. A dense load that fits standard class is never forced to spot.</li><li>Some volume lanes can&#x27;t be auto-rated and route to our team for a custom spot quote — the API returns <code>422</code> with a message to contact OTT dispatch, rather than a retryable error.</li></ul></div></aside><div class="code"><div class="code__head"><span class="code__label">Request, flat single commodity</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>curl -X POST https://www.ontimetrucking.com/api/v1/quotes \
+  -H &quot;Authorization: Bearer $OTT_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;originZip&quot;: &quot;11735&quot;,
+    &quot;destZip&quot;: &quot;10001&quot;,
+    &quot;weightLbs&quot;: 500,
+    &quot;pieces&quot;: 1,
+    &quot;freightClass&quot;: &quot;100&quot;,
+    &quot;accessorials&quot;: [&quot;LIFD&quot;, &quot;RESD&quot;]
+  }&#x27;</code></pre></div><div class="code"><div class="code__head"><span class="code__label">Request, per-commodity line items with dimensions</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>curl -X POST https://www.ontimetrucking.com/api/v1/quotes \
+  -H &quot;Authorization: Bearer $OTT_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;originZip&quot;: &quot;11735&quot;,
+    &quot;destZip&quot;: &quot;10001&quot;,
+    &quot;commodities&quot;: [
+      {
+        &quot;freightClass&quot;: &quot;70&quot;,
+        &quot;weightLbs&quot;: 800,
+        &quot;pieces&quot;: 2,
+        &quot;nmfc&quot;: &quot;156600&quot;,
+        &quot;dimsIn&quot;: { &quot;length&quot;: 48, &quot;width&quot;: 40, &quot;height&quot;: 48 }
+      },
+      {
+        &quot;freightClass&quot;: &quot;125&quot;,
+        &quot;weightLbs&quot;: 300,
+        &quot;pieces&quot;: 1,
+        &quot;nmfc&quot;: &quot;049880&quot;
+      }
+    ]
+  }&#x27;</code></pre></div><div class="code"><div class="code__head"><span class="code__label">Request, volume / spot (large low-density load)</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>curl -X POST https://www.ontimetrucking.com/api/v1/quotes \\
+  -H &quot;Authorization: Bearer ***&quot; \\
+  -H &quot;Content-Type: application/json&quot; \\
+  -d &#x27;{
+    &quot;originZip&quot;: &quot;91764&quot;,
+    &quot;destZip&quot;: &quot;75069&quot;,
+    &quot;ratingMode&quot;: &quot;VOLUME&quot;,
+    &quot;linearFeet&quot;: 14,
+    &quot;commodities&quot;: [
+      {
+        &quot;freightClass&quot;: &quot;100&quot;,
+        &quot;weightLbs&quot;: 6200,
+        &quot;pieces&quot;: 6,
+        &quot;dimsIn&quot;: { &quot;length&quot;: 48, &quot;width&quot;: 40, &quot;height&quot;: 60 }
+      }
+    ]
+  }&#x27;</code></pre></div><div class="code"><div class="code__head"><span class="code__label">Example 201 response</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>{
+  &quot;quoteId&quot;: &quot;qt_3Fa9c2&quot;,
+  &quot;options&quot;: [
+    { &quot;carrierOptionId&quot;: &quot;v1.9VLCDygJZ8Z9WxAdpD4hGfaS3pHG9HOeODuBejZI9FQ&quot;, &quot;carrierName&quot;: &quot;TForce Freight&quot;, &quot;totalUSD&quot;: 312.40, &quot;transitDays&quot;: 2 },
+    { &quot;carrierOptionId&quot;: &quot;v1.EYiAHNfjMugZqAbVW_tVF0SAjGPiyVmt5FXvyrk6psM&quot;, &quot;carrierName&quot;: &quot;Saia LTL Freight&quot;, &quot;totalUSD&quot;: 318.75, &quot;transitDays&quot;: 2 }
+  ],
+  &quot;expiresAt&quot;: &quot;2026-07-24T20:14:00Z&quot;
+}</code></pre></div><p>Each <code>totalUSD</code> is your final all-in price — nothing to add on top. <code>expiresAt</code> tells you how long OTT stands behind the displayed rate. The saved quote stays <em>retrievable</em> past it, but booking an expired quote is refused with <code>409 conflict</code> (quotes are valid for 3 days by default) — request a fresh quote to book at current pricing.</p></div></section><section id="get-quote" class="api-sec"><div><div class="endpoint"><span class="method">GET</span><code class="endpoint__path">/quotes/{id}</code></div><h2 class="api-h2">Retrieve a quote</h2><p class="api-summary">Fetch one saved quote by its API quote ID or visible carrier quote number.</p><p class="scope">Required scope <code class="scope__code">quote:read</code></p></div><div class="api-body"><p>Use the API <code>quoteId</code> returned by quote creation. The visible carrier “Quote #” is also accepted for convenience; the API id is matched first.</p><div class="code"><div class="code__head"><span class="code__label">Request</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>curl https://www.ontimetrucking.com/api/v1/quotes/qt_3Fa9c2 \
+  -H &quot;Authorization: Bearer $OTT_KEY&quot;</code></pre></div><div class="code"><div class="code__head"><span class="code__label">Example 200 response</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>{
+  &quot;id&quot;: &quot;qt_3Fa9c2&quot;,
+  &quot;originZip&quot;: &quot;11735&quot;,
+  &quot;destZip&quot;: &quot;10001&quot;,
+  &quot;weightLbs&quot;: 500,
+  &quot;pro&quot;: null,
+  &quot;createdAt&quot;: &quot;2026-07-21T18:42:00Z&quot;
+}</code></pre></div></div></section><section id="book-quote" class="api-sec"><div><div class="endpoint"><span class="method method--post">POST</span><code class="endpoint__path">/quotes/{id}/book</code></div><h2 class="api-h2">Book a quote</h2><p class="api-summary">Create the BOL, assign a PRO, and request pickup in one idempotent call.</p><p class="scope">Required scope <code class="scope__code">shipment:write</code></p></div><div class="api-body"><div class="table-wrap"><table class="api-table"><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td class="mono">pickupDate</td><td class="mono">YYYY-MM-DD, required</td><td>Cannot be in the past.</td></tr><tr><td class="mono">readyTime</td><td class="mono">HH:MM, required</td><td>Earliest pickup time in 24-hour format.</td></tr><tr><td class="mono">closeTime</td><td class="mono">HH:MM, required</td><td>Dock close; must be later than readyTime.</td></tr><tr><td class="mono">shipFrom / shipTo</td><td class="mono">object, optional</td><td>Address override; saved quote/profile values are reused when omitted.</td></tr><tr><td class="mono">requester</td><td class="mono">object, optional</td><td>Pickup requester company, contact, email, and phone.</td></tr><tr><td class="mono">customerReference</td><td class="mono">string, max 50</td><td>Your PO or pickup reference; sent to the carrier and returned on shipment reads.</td></tr><tr><td class="mono">poNumber</td><td class="mono">string, max 30</td><td>Purchase-order number. Prints on the OTT BOL and rides to the carrier — TForce as a structured PO reference; Saia, XPO, and Old Dominion in carrier/driver instructions.</td></tr><tr><td class="mono">pickupReference</td><td class="mono">string, max 30</td><td>Your pickup/warehouse reference. Prints on the OTT BOL and rides to the carrier — TForce in the native pickup Reference Number field; Saia, XPO, and Old Dominion in carrier/driver instructions.</td></tr><tr><td class="mono">notes</td><td class="mono">string, max 500</td><td>Special handling or pickup instructions printed on the OTT BOL.</td></tr></tbody></table></div><div class="code"><div class="code__head"><span class="code__label">Request</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>curl -X POST https://www.ontimetrucking.com/api/v1/quotes/qt_3Fa9c2/book \
+  -H &quot;Authorization: Bearer $OTT_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;pickupDate&quot;: &quot;2026-07-23&quot;,
+    &quot;readyTime&quot;: &quot;09:00&quot;,
+    &quot;closeTime&quot;: &quot;17:00&quot;,
+    &quot;customerReference&quot;: &quot;PO-88231&quot;,
+    &quot;poNumber&quot;: &quot;PO-88231&quot;,
+    &quot;pickupReference&quot;: &quot;WH-4471&quot;,
+    &quot;notes&quot;: &quot;Call dock 30 minutes before arrival&quot;
+  }&#x27;</code></pre></div><div class="code"><div class="code__head"><span class="code__label">Example 201 response</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>{
+  &quot;quoteId&quot;: &quot;qt_3Fa9c2&quot;,
+  &quot;status&quot;: &quot;BOOKED&quot;,
+  &quot;pro&quot;: &quot;773117166&quot;,
+  &quot;bolNumber&quot;: &quot;BOL-260723-3FA9C2&quot;,
+  &quot;pickupConfirmation&quot;: &quot;WBU68949302&quot;,
+  &quot;carrierName&quot;: &quot;TForce&quot;,
+  &quot;customerReference&quot;: &quot;PO-88231&quot;
+}</code></pre></div><aside class="note"><p class="note__title">Booking rules</p><div class="note__body"><ul class="dash-list"><li>Booking is idempotent by quote state and an atomic claim. A retry — or a call on a quote already booked in the portal — returns the existing booking with <code>200</code>, never a second shipment.</li><li>On some shipments the carrier PRO is assigned shortly after booking rather than instantly — <code>pro</code> is <code>null</code> until then and appears on <code>GET /shipments</code> once assigned. The booking and pickup are confirmed either way; a PRO alone is not proof the truck is scheduled.</li><li>Automated carrier booking covers the carriers OTT has enabled — the same set the OTT portal auto-books. When a quote&#x27;s winning carrier isn&#x27;t on an automated path (or the lane is one OTT dispatches itself), <code>/book</code> still succeeds (<code>201</code>) and OTT dispatch schedules the shipment — you don&#x27;t get an error and don&#x27;t have to do anything. It is never a <code>422</code> for that reason; the <code>pro</code> is simply assigned once dispatch confirms it.</li><li>Some lanes are booked directly by OTT dispatch rather than a carrier API — those book normally here (<code>201</code>) and the shipment appears on your account as usual; the <code>pro</code> is assigned once dispatch confirms it.</li></ul></div></aside></div></section><section id="get-shipment" class="api-sec"><div><div class="endpoint"><span class="method">GET</span><code class="endpoint__path">/shipments/{pro}</code></div><h2 class="api-h2">Retrieve a shipment</h2><p class="api-summary">Read shipment details using its carrier PRO number.</p><p class="scope">Required scope <code class="scope__code">shipment:read</code></p></div><div class="api-body"><div class="code"><div class="code__head"><span class="code__label">Request</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>curl https://www.ontimetrucking.com/api/v1/shipments/773117166 \
+  -H &quot;Authorization: Bearer $OTT_KEY&quot;</code></pre></div><div class="code"><div class="code__head"><span class="code__label">Example 200 response</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>{
+  &quot;pro&quot;: &quot;773117166&quot;,
+  &quot;status&quot;: &quot;IN_TRANSIT&quot;,
+  &quot;originZip&quot;: &quot;11735&quot;,
+  &quot;destZip&quot;: &quot;10001&quot;,
+  &quot;weightLbs&quot;: 500,
+  &quot;freightClass&quot;: &quot;100&quot;,
+  &quot;dims&quot;: { &quot;lengthIn&quot;: 48, &quot;widthIn&quot;: 40, &quot;heightIn&quot;: 48 },
+  &quot;pieces&quot;: 1,
+  &quot;nmfc&quot;: &quot;156600&quot;,
+  &quot;customerReference&quot;: &quot;PO-88231&quot;,
+  &quot;accessorials&quot;: [&quot;LIFD&quot;],
+  &quot;commodities&quot;: []
+}</code></pre></div><p>Note the response returns dimensions as <code>dims.lengthIn</code> (and <code>null</code> when none were captured) — the read shape, not the <code>dimsIn.length</code> request shape.</p><aside class="note"><p class="note__title">V1 limitation — TForce PROs</p><div class="note__body">In v1, shipment lookup by PRO resolves <strong>TForce</strong> PROs. A PRO from another carrier won&#x27;t resolve here yet and returns <code>404</code>. Multi-carrier PRO lookup is a fast-follow.</div></aside></div></section><section id="track-shipment" class="api-sec"><div><div class="endpoint"><span class="method">GET</span><code class="endpoint__path">/shipments/{pro}/tracking</code></div><h2 class="api-h2">Track a shipment</h2><p class="api-summary">Read the current status and carrier event timeline.</p><p class="scope">Required scope <code class="scope__code">tracking:read</code></p></div><div class="api-body"><div class="code"><div class="code__head"><span class="code__label">Request</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>curl https://www.ontimetrucking.com/api/v1/shipments/773117166/tracking \
+  -H &quot;Authorization: Bearer $OTT_KEY&quot;</code></pre></div><div class="code"><div class="code__head"><span class="code__label">Example 200 response</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>{
+  &quot;pro&quot;: &quot;773117166&quot;,
+  &quot;status&quot;: { &quot;code&quot;: &quot;IN_TRANSIT&quot;, &quot;description&quot;: &quot;In transit&quot; },
+  &quot;pickup&quot;: { &quot;date&quot;: &quot;2026-07-23T14:02:00Z&quot; },
+  &quot;delivery&quot;: null,
+  &quot;events&quot;: [
+    {
+      &quot;date&quot;: &quot;2026-07-24T09:14:00Z&quot;,
+      &quot;description&quot;: &quot;Departed service center&quot;,
+      &quot;serviceCenter&quot;: &quot;Edison, NJ&quot;
+    },
+    {
+      &quot;date&quot;: &quot;2026-07-23T14:02:00Z&quot;,
+      &quot;description&quot;: &quot;Picked up&quot;,
+      &quot;serviceCenter&quot;: &quot;Farmingdale, NY&quot;
+    }
+  ]
+}</code></pre></div><p>Live tracking is TForce-backed in v1. Carrier brownouts return <code>503</code> with a <code>Retry-After</code> header; OTT self-dispatch shipments return an honest OTT dispatch status rather than a fabricated carrier timeline.</p></div></section><section id="get-document" class="api-sec"><div><div class="endpoint"><span class="method">GET</span><code class="endpoint__path">/shipments/{pro}/documents/{type}</code></div><h2 class="api-h2">Retrieve a shipment document</h2><p class="api-summary">Download your shipment&#x27;s Bill of Lading (HTML), Proof of Delivery (PDF), or Invoice (PDF) by PRO.</p><p class="scope">Required scope <code class="scope__code">shipment:read</code></p></div><div class="api-body"><div class="code"><div class="code__head"><span class="code__label">Request — Bill of Lading (HTML)</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>curl https://www.ontimetrucking.com/api/v1/shipments/773117166/documents/bol \\
+  -H &quot;Authorization: Bearer ***&quot;</code></pre></div><div class="code"><div class="code__head"><span class="code__label">Request — Bill of Lading (PDF)</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>curl https://www.ontimetrucking.com/api/v1/shipments/773117166/documents/bol?format=pdf \\
+  -H &quot;Authorization: Bearer ***&quot; -o bol.pdf</code></pre></div><div class="code"><div class="code__head"><span class="code__label">Request — Proof of Delivery (PDF)</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>curl https://www.ontimetrucking.com/api/v1/shipments/773117166/documents/pod \\
+  -H &quot;Authorization: Bearer ***&quot; -o pod.pdf</code></pre></div><div class="code"><div class="code__head"><span class="code__label">Request — Invoice (PDF)</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>curl https://www.ontimetrucking.com/api/v1/shipments/773117166/documents/invoice \\
+  -H &quot;Authorization: Bearer ***&quot; -o invoice.pdf</code></pre></div><p><code>bol</code> returns your shipment&#x27;s On Time Trucking Bill of Lading as a printable <code>text/html</code> document by default; add <code>?format=pdf</code> to get it as <code>application/pdf</code>.<code>pod</code> returns the carrier Proof of Delivery as <code>application/pdf</code> once the shipment has been delivered; before then it returns <code>404</code>. <code>invoice</code> returns your On Time Trucking invoice as <code>application/pdf</code> once the shipment is booked. All are for shipments on your own account, looked up by their carrier PRO, and contain customer-facing information only — never carrier cost or margin.</p></div></section><section id="accessorials" class="api-sec"><p class="eyebrow">Reference</p><h2 class="api-h2">Accessorial codes</h2><div class="api-body"><p>Pass accessorial services on <code>POST /quotes</code> as an <code>accessorials</code> array. Canonical codes are recommended — for example <code>[&quot;LIFD&quot;, &quot;RESD&quot;]</code> — and are case-insensitive. Friendly accessorial labels such as <code>liftgate</code>, <code>residential</code>, <code>appointment</code>, <code>limitedAccess</code>, <code>inside</code>, <code>tradeShow</code>, and <code>hazmat</code> are normalized to the matching code. Add <code>pickup</code> or <code>delivery</code> to choose the side; a directionless label defaults to delivery.</p><div class="table-wrap"><table class="api-table"><thead><tr><th>Code</th><th>Service</th><th>Applies to</th></tr></thead><tbody><tr><td class="mono">INPU</td><td>Inside pickup</td><td>Pickup</td></tr><tr><td class="mono">LIFO</td><td>Liftgate pickup</td><td>Pickup</td></tr><tr><td class="mono">LAPU</td><td>Limited-access pickup</td><td>Pickup</td></tr><tr><td class="mono">TRPU</td><td>Tradeshow pickup</td><td>Pickup</td></tr><tr><td class="mono">RESP</td><td>Residential pickup</td><td>Pickup</td></tr><tr><td class="mono">IBFD</td><td>In-bond freight pickup</td><td>Pickup</td></tr><tr><td class="mono">INDE</td><td>Inside delivery</td><td>Delivery</td></tr><tr><td class="mono">LIFD</td><td>Liftgate delivery</td><td>Delivery</td></tr><tr><td class="mono">LADL</td><td>Limited-access delivery</td><td>Delivery</td></tr><tr><td class="mono">NTFN</td><td>Call before delivery</td><td>Delivery</td></tr><tr><td class="mono">TRDS</td><td>Tradeshow delivery</td><td>Delivery</td></tr><tr><td class="mono">RESD</td><td>Residential delivery</td><td>Delivery</td></tr><tr><td class="mono">GWHD</td><td>Grocery warehouse delivery</td><td>Delivery</td></tr><tr><td class="mono">HAZD</td><td>Hazardous materials</td><td>Shipment</td></tr></tbody></table></div><aside class="note"><p class="note__title">Good to know</p><div class="note__body"><ul class="dash-list"><li>The array accepts at most 20 entries. Unknown, blank, null, or malformed values return <code>422 validation_failed</code> — they are never silently ignored.</li><li>Accessorial charges are folded into each option&#x27;s final <code>totalUSD</code>; they are not itemized as separate line items.</li><li><strong>Liftgate has size limits.</strong> A liftgate can&#x27;t service freight that won&#x27;t fit the platform, so <code>LIFD</code>/<code>LIFO</code> is automatically removed (and not charged) when any handling unit has a side <strong>96&quot; or longer</strong>, or a <strong>base footprint with both length and width over 60&quot;</strong> (e.g. an 84&quot;×84&quot; crate). When that happens the quote includes a <code>warnings</code> array explaining it — call OTT dispatch to arrange handling for that freight.</li></ul></div></aside></div></section><section id="errors" class="api-sec"><p class="eyebrow">Reference</p><h2 class="api-h2">Errors use RFC 7807</h2><div class="api-body"><aside class="note"><p class="note__title">New to RFC 7807?</p><div class="note__body">It&#x27;s the web standard for machine-readable errors — a small JSON object with <code>type</code>, <code>title</code>, <code>status</code>, and <code>detail</code>, served as <code>application/problem+json</code>. We add a stable <code>code</code> so you switch on one short string instead of parsing a sentence.</div></aside><p>Switch on the stable <code>code</code>, not the human-readable <code>title</code> or <code>detail</code>. Every error echoes the <code>requestId</code> too.</p><p>Validation responses may also include an <code>errors[]</code> array. Each item has a machine-readable <code>path</code>, <code>code</code>, <code>message</code>, and optional <code>expected</code> value so an integration can correct the exact field.</p><div class="code"><div class="code__head"><span class="code__label">Example problem response</span><button type="button" class="code__copy" aria-label="Copy code">Copy</button></div><pre class="code__pre"><code>{
+  &quot;type&quot;: &quot;https://ontimetrucking.com/technology/api#errors&quot;,
+  &quot;title&quot;: &quot;Resource not found&quot;,
+  &quot;status&quot;: 404,
+  &quot;detail&quot;: &quot;Shipment not found.&quot;,
+  &quot;code&quot;: &quot;not_found&quot;,
+  &quot;requestId&quot;: &quot;0be4c35a-0f05-4905-97da-d3367748eaa4&quot;
+}</code></pre></div><div class="table-wrap"><table class="api-table"><thead><tr><th>HTTP</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td class="mono">401</td><td class="mono">missing_key, invalid_key, revoked_key, expired_key</td><td>Authentication failed.</td></tr><tr><td class="mono">403</td><td class="mono">insufficient_scope, no_tenant_scope</td><td>The key cannot perform this operation.</td></tr><tr><td class="mono">404</td><td class="mono">not_found</td><td>Not found, or the record does not belong to your account (no existence leak).</td></tr><tr><td class="mono">409</td><td class="mono">conflict</td><td>A concurrent booking claim is already in progress on this quote.</td></tr><tr><td class="mono">422</td><td class="mono">validation_failed</td><td>Bad input — e.g. a field out of range, a side over 336&quot;, or a lane OTT dispatches itself.</td></tr><tr><td class="mono">429</td><td class="mono">rate_limited</td><td>Slow down; wait for the Retry-After interval before retrying.</td></tr><tr><td class="mono">503</td><td class="mono">upstream_unavailable, upstream_error</td><td>A carrier service is temporarily unavailable; see Retry-After.</td></tr></tbody></table></div></div></section><section id="rate-limits" class="api-sec"><p class="eyebrow">Reference</p><h2 class="api-h2">Rate limits and retries</h2><div class="api-body"><p>Each client has its own rate cap, shared across our servers. Go over it and you get a <code>429</code> with a <code>Retry-After</code> header (in seconds); wait that long, then try again.</p><div class="table-wrap"><table class="api-table"><thead><tr><th>Policy</th><th>Applies to</th><th>Limit</th></tr></thead><tbody><tr><td class="mono">api_default</td><td>Most calls — quote reads, booking, shipment reads, tracking</td><td class="mono">60 / minute</td></tr><tr><td class="mono">api_rate</td><td>Quote creation (POST /quotes) — the live carrier rate-shop</td><td class="mono">20 / 10 minutes</td></tr></tbody></table></div><p>Limits are per client and shared across OTT servers. On a <code>429</code> or a retryable <code>503</code>, respect the <code>Retry-After</code> header before trying again.</p></div></section><section id="changelog" class="api-sec"><p class="eyebrow">Reference</p><h2 class="api-h2">Changelog</h2><div class="api-body"><p>The OTT API is versioned in the <a class="text-link" href="/ott-website-preview/api/openapi.json">OpenAPI spec</a> (<code>info.version</code>). Changes are additive and backward-compatible within v1 — new optional fields and endpoints may appear; existing request and response shapes are not broken.</p><div class="changelog"><div class="release"><div class="release__head"><span class="version version--current">v1.5.0</span><span class="release__date">September 2026, current</span></div><p><strong>Item dimensions are now required on <code>POST /quotes</code>.</strong> Carriers re-rate every shipment on measured size and weight and bill the difference (extreme-length, cube, reweigh). A class-only quote can&#x27;t price those adjustments, so we now rate on real dimensions to keep your quotes accurate and avoid surprise re-rates.</p><ul class="dash-list"><li><strong>Required now</strong> — a quote missing any line item&#x27;s <code>length</code>, <code>width</code>, or <code>height</code> is refused with <code>422 validation_failed</code>. Send each commodity with <code>dimsIn: { length, width, height }</code> in inches.</li><li><strong>Canonical shape</strong> — use the <code>commodities[]</code> array (each line with <code>dimsIn</code>, <code>weightLbs</code>,<code>pieces</code>, <code>freightClass</code>). The legacy flat <code>weightLbs</code>/<code>freightClass</code> body can&#x27;t carry dimensions and is no longer accepted for rating.</li><li><strong>Commodity description field</strong> — each commodity line now accepts an optional plain-text <code>description</code> (e.g. <code>&quot;machine parts&quot;</code>). Prints on the BOL; does not affect the rate.</li></ul></div><div class="release"><div class="release__head"><span class="version">v1.4.0</span><span class="release__date">Effective August 2026</span></div><p>Documentation accuracy update — no request or response shapes changed. Brings the published reference in line with current live behavior.</p><ul class="dash-list"><li><strong>Extended dimension ceiling</strong> — the per-side limit is now <code>336&quot;</code> (28 ft), not <code>96&quot;</code>. Loads up to the ceiling are rated online with per-carrier extreme-length handling; only a side over 336&quot; is refused with <code>422</code>.</li><li><strong>Carrier selection with <code>carrierOptionId</code></strong> — <code>POST /quotes</code> returns a <code>carrierOptionId</code> on every option; pass it unchanged to <code>POST /quotes/{id}/book</code> to book that exact priced option. A stale or unknown id returns <code>409</code>.</li><li><strong>Quote-expiry booking gate clarified</strong> — booking an unbooked quote past its validity window (default 3 days) is refused with <code>409 conflict</code>. (Previously documented as advisory-only or a 422; the live behavior is a 409.)</li></ul></div><div class="release"><div class="release__head"><span class="version">v1.3.0</span><span class="release__date">Effective August 2026</span></div><p>Invoice document retrieval on <code>GET /shipments/{pro}/documents/{type}</code>. Backward-compatible — <code>bol</code> and <code>pod</code> are unchanged.</p><ul class="dash-list"><li><strong>Invoice PDF</strong> — request <code>type=invoice</code> to download your On Time Trucking invoice as <code>application/pdf</code> once the shipment is booked (before booking it returns <code>404</code>). It is the same invoice shown in the OTT portal, and contains customer-facing information only — never carrier cost or margin. No new scope: it uses the existing <code>shipment:read</code>.</li><li><strong>Bill of Lading as PDF</strong> — add <code>?format=pdf</code> to <code>type=bol</code> to receive the BOL as <code>application/pdf</code>. Backward-compatible: omit it and <code>bol</code> still returns HTML as before.</li></ul></div><div class="release"><div class="release__head"><span class="version">v1.2.0</span><span class="release__date">Effective August 2026</span></div><p>Volume / spot rating for large and multi-pallet loads on <code>POST /quotes</code>. Backward-compatible — standard LTL requests are unchanged.</p><ul class="dash-list"><li><strong>Volume / spot quoting</strong> — send <code>ratingMode: &quot;VOLUME&quot;</code> with <code>linearFeet</code> (8–28) to rate a large load off linear feet instead of freight class. Omit both for standard class-based LTL.</li><li><strong>Automatic cubic-capacity spot rating</strong> — OTT computes each load&#x27;s cube and density and auto-runs a spot quote per carrier when it trips that carrier&#x27;s cubic-capacity rule (TForce Item 575: 750+ cu ft and under 6 lb/cu ft), with no pallet-count threshold. Volume lanes that need a manual spot quote return a clear <code>422</code> pointing to OTT dispatch (not a retryable error).</li><li><strong>Safer input compatibility</strong> — per-commodity <code>dims</code> and <code>dimensions</code> are accepted as aliases for <code>dimsIn</code>; common accessorial labels are normalized to OTT codes; malformed or conflicting values return structured field errors.</li></ul></div><div class="release"><div class="release__head"><span class="version">v1.1.0</span><span class="release__date">Effective August 2026</span></div><p>Backward-compatible additions and stricter request validation. The endpoint path is unchanged (<code>/api/v1</code>) — the path only changes for a breaking redesign.</p><ul class="dash-list"><li><strong>Multi-commodity quoting</strong> — send <code>commodities[]</code> (max 30 lines) on <code>POST /quotes</code>; each line rates with its own freight class and the top-level <code>weightLbs</code>/<code>pieces</code>/<code>freightClass</code> become optional aggregates. When present, <code>commodities[]</code> is the rating source of truth.</li><li><strong>Per-commodity NMFC</strong> — each line accepts an <code>nmfc</code> item number (also available as a single-commodity <code>nmfc</code>). Prints on the BOL; does not affect price.</li><li><strong><code>commodities[].dimsIn</code> validation</strong> — dimensions live only inside a per-line <code>dimsIn</code> object (<code>{ length, width, height }</code> in inches, all three required together). A side over 336&quot; (28 ft), or dimensions sent at the wrong level, is now rejected with <code>422</code> naming the offending field — before any carrier call.</li><li><strong>Booking <code>notes</code> and <code>customerReference</code></strong> on <code>POST /quotes/{id}/book</code> — <code>customerReference</code> (your PO, echoed on shipment reads) and <code>notes</code> (special-handling text printed on the OTT BOL).</li></ul></div><div class="release"><div class="release__head"><span class="version">v1.0.0</span><span class="release__date">July 2026, initial release</span></div><ul class="dash-list"><li>Initial public v1: <code>POST /quotes</code>, <code>GET /quotes/{id}</code>, <code>POST /quotes/{id}/book</code>, <code>GET /shipments/{pro}</code>, and <code>GET /shipments/{pro}/tracking</code>.</li><li>Bearer API-key auth with account-inherited scopes, RFC 7807 errors with a stable <code>code</code>, per-client rate limits, and <code>X-Request-Id</code> on every response.</li></ul></div></div></div></section>
+<section class="api-cta" aria-labelledby="api-cta-title"><span class="eyebrow">Ready to integrate?</span><h2 class="api-h2" id="api-cta-title">Start with a scoped key and one test quote.</h2><p>Grab a key in the portal, then point your tooling at the spec. For support, include the endpoint, timestamp, and <code>X-Request-Id</code> — and never email your API key. Questions? <a href="mailto:sales@ontimetrucking.com" class="text-link">sales@ontimetrucking.com</a> or call dispatch at <a href="tel:8002484630" class="text-link">(800) 248-4630</a>.</p><div class="btn-row"><a class="btn btn--green" href="/ott-website-preview/portal/api-access">Get an API key</a><a class="btn btn--outline" href="/ott-website-preview/portal/api-access/quickstart">Interactive quickstart</a><a class="btn btn--outline" href="/ott-website-preview/api/openapi.json">OpenAPI JSON</a></div></section>
+    </article>
+  </div>
+
+</main>
+<!-- partial:footer -->
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="container cta-band__inner">
+    <p class="cta-band__fig" aria-hidden="true"><span class="cta-band__num">2.7M</span><span class="cta-band__cap">deliveries moved since 1983</span></p>
+    <div class="cta-band__copy">
+      <h2 class="cta-band__title" id="cta-title"><span class="sr-only">We've moved 2.7 million deliveries since 1983. </span>We'd like to move yours.</h2>
+      <div class="cta-band__actions">
+        <a class="btn btn--white" href="/ott-website-preview/quote.html">Get an instant quote</a>
+        <a class="btn btn--on-green" href="tel:8002484630">Talk to dispatch</a>
+      </div>
+      <p class="cta-band__phone">24/7 dispatch <a href="tel:8002484630">(800) 248-4630</a></p>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="wordmark">On Time Trucking</span>
+        <p class="family">Part of the RK Logistics Family</p>
+        <p>921 Conklin Street, Farmingdale, NY <span class="nowrap">11735-2433</span></p>
+        <div class="social">
+          <a href="https://www.linkedin.com/company/on-time-trucking-inc/" aria-label="On Time Trucking on LinkedIn" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.instagram.com/ontime_trucking/" aria-label="On Time Trucking on Instagram" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <!-- Newsletter: same field names as the live footer form, so ott-wire.js ("footer form" with $ACTION_KEY + email + source)
+             can bind later. Inert in this preview (the local server answers every POST with 403). -->
+        <form class="newsletter" action="#" method="post" onsubmit="return false">
+          <h3>Stay in the know</h3>
+          <input type="hidden" name="$ACTION_REF_1">
+          <input type="hidden" name="$ACTION_1:0" value="">
+          <input type="hidden" name="$ACTION_1:1" value="[&quot;$undefined&quot;]">
+          <input type="hidden" name="$ACTION_KEY" value="">
+          <div class="hp" aria-hidden="true"><label for="bt-website">Website (leave this field empty)</label><input id="bt-website" type="text" tabindex="-1" autocomplete="off" name="website" value=""></div>
+          <input type="hidden" name="formLoadedAt" value="">
+          <input type="hidden" name="source" value="footer">
+          <div class="newsletter__row">
+            <input type="email" name="email" required maxlength="254" placeholder="you@company.com" aria-label="Email address">
+            <button class="btn btn--green btn--sm" type="submit">Sign up</button>
+          </div>
+          <input type="hidden" readonly name="cf-turnstile-response" value="">
+        </form>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a href="/ott-website-preview/services.html#ltl"><span class="nowrap">Tri-State</span> LTL</a></li>
+          <li><a href="/ott-website-preview/services.html#final-mile">Final Mile and White Glove</a></li>
+          <li><a href="/ott-website-preview/services.html#ftl"><span class="nowrap">Full-Truckload</span></a></li>
+          <li><a href="/ott-website-preview/services.html#warehousing">Warehousing and <span class="nowrap">Cross-Dock</span></a></li>
+          <li><a href="/ott-website-preview/services.html#brokerage">Specialty Brokerage</a></li>
+          <li><a href="/ott-website-preview/services.html#hazmat">Hazmat and <span class="nowrap">High-Security</span></a></li>
+          <li><a href="/ott-website-preview/services.html#life-sciences">Life Sciences Logistics</a></li>
+          <li><a href="/ott-website-preview/services.html#international">International (Coming Soon)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/ott-website-preview/about.html#story">Our Story</a></li>
+          <li><a href="/ott-website-preview/industries.html">Industries</a></li>
+          <li><a href="/ott-website-preview/technology.html">Technology</a></li>
+          <li><a href="/ott-website-preview/insights.html">Insights</a></li>
+          <li><a href="/ott-website-preview/blog.html">Blog</a></li>
+          <li><a href="/ott-website-preview/about.html#family">Beyond the <span class="nowrap">Tri-State</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Work With Us</h3>
+        <ul>
+          <li><a href="/ott-website-preview/drivers.html">For Drivers</a></li>
+          <li><a href="/ott-website-preview/careers.html">Careers</a></li>
+          <li><a href="/ott-website-preview/carriers.html">Carrier Partners</a></li>
+          <li><a href="/ott-website-preview/qualification.html">Carrier Qualification</a></li>
+          <li><a href="/ott-website-preview/quote.html">Get a Quote</a></li>
+          <li><a href="/ott-website-preview/track.html">Track</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul class="contact-list">
+          <li><span>Dispatch (24/7)</span><a href="tel:8002484630">(800) 248-4630</a></li>
+          <li><span>Sales</span><a href="tel:6319779528">(631) 977-9528</a></li>
+          <li><span>Driver Recruiting</span><a href="tel:6316941154">(631) 694-1154</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-area"><strong>Service area</strong>New York City (all five boroughs), Long Island (Nassau and Suffolk), Hudson Valley and Westchester, Northern and Central New Jersey, and Connecticut (Fairfield and New Haven).</p>
+    <div class="footer-legal">
+      <div><span>DOT #426583</span><span>MC #230563</span><span>SCAC: OTTF</span><span>Hazmat and SmartWay</span></div>
+      <div><a href="/ott-website-preview/privacy.html">Privacy</a><a href="/ott-website-preview/terms.html">Terms</a><span>&copy; 2026 On Time Trucking. All rights reserved.</span></div>
+    </div>
+    <p class="footer-tariff">All shipments are subject to On Time Trucking and applicable carrier tariff rules, regulations, and conditions of carriage. Liability is limited per the governing tariff or contract of carriage and applicable federal regulations (49 CFR &sect;&sect; 370&ndash;375 / 49 U.S.C. &sect; 14706 Carmack Amendment). Rates are quoted exclusive of accessorials and fuel unless explicitly stated.</p>
+  </div>
+</footer>
+<!-- /partial:footer -->
+<script>
+/* Copy buttons (the live page's ApiCodeBlock and CopyForAi components, in plain JS):
+   each code block copies its own sample; "Copy for AI" copies /technology/api.md. */
+(function () {
+  function copy(text, btn, done) {
+    var label = btn.textContent;
+    var ok = function () { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () {});
+  }
+  document.querySelectorAll(".code").forEach(function (box) {
+    var btn = box.querySelector(".code__copy"), pre = box.querySelector("pre");
+    if (btn && pre) btn.addEventListener("click", function () { copy(pre.innerText.replace(/\n$/, ""), btn, "Copied"); });
+  });
+  var ai = document.querySelector("[data-copy-ai]");
+  if (ai) ai.addEventListener("click", function () {
+    fetch("/ott-website-preview/technology/api.md").then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+      .then(function (t) { copy(t, ai, "Copied for AI"); }, function () {});
+  });
+  /* sidebar: mark the section in view */
+  var links = [].slice.call(document.querySelectorAll(".api-toc a"));
+  if (!("IntersectionObserver" in window) || !links.length) return;
+  var byId = {}; links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting && byId[e.target.id]) {
+      links.forEach(function (a) { a.classList.remove("is-current"); a.removeAttribute("aria-current"); });
+      byId[e.target.id].classList.add("is-current"); byId[e.target.id].setAttribute("aria-current", "true"); } });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>
+<!-- preview-note -->
+<div id="ott-wip" role="note" aria-label="Preview notice">
+  <p class="ott-wip__text"><b>Preview, work in progress.</b> <span class="ott-wip__more">This redesign still needs a good amount of work. Forms are in test mode and send nothing.</span></p>
+  <button type="button" class="ott-wip__hide" aria-label="Hide this preview note">Hide</button>
+</div>
+<style>
+#ott-wip{display:none!important} /* Maddy, Nov 23: note box removed; forms stay in test mode below */
+#ott-wip{position:fixed;right:16px;bottom:16px;z-index:99990;max-width:340px;box-sizing:border-box;background:#fff;color:#1C212C;
+  border:1px solid #E3E7EC;border-top:3px solid #2E7D4F;border-radius:6px;padding:12px 14px;box-shadow:0 8px 24px rgba(28,33,44,.14);
+  font:400 14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;gap:12px;align-items:flex-start;transition:bottom .15s}
+#ott-wip .ott-wip__text{margin:0;flex:1}
+#ott-wip b{font-weight:600}
+#ott-wip .ott-wip__hide{flex:none;font:600 13px/1 Inter,system-ui,sans-serif;color:#1C212C;background:#fff;border:1px solid #E3E7EC;
+  border-radius:4px;padding:6px 10px;cursor:pointer}
+#ott-wip .ott-wip__hide:hover{border-color:#2E7D4F;color:#2E7D4F}
+#ott-wip .ott-wip__hide:focus-visible{outline:2px solid #2E7D4F;outline-offset:2px}
+#ott-wip.is-pill{max-width:none;border-radius:999px;padding:5px 5px 5px 12px;align-items:center;gap:10px;border-top-width:1px;white-space:nowrap}
+#ott-wip.is-pill .ott-wip__text::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2E7D4F;margin-right:8px;vertical-align:1px}
+#ott-wip.is-pill .ott-wip__more{display:none}
+#ott-wip.is-pill .ott-wip__text{cursor:pointer}
+#ott-wip.is-pill .ott-wip__hide{border-radius:999px;padding:5px 10px}
+@media (max-width:640px){#ott-wip{right:8px;bottom:8px;left:auto;max-width:calc(100vw - 16px)}}
+@media print{#ott-wip{display:none}}
+</style>
+<script>
+(function(){
+  var KEY="ott-preview-note-hidden", n=document.getElementById("ott-wip");
+  if(!n)return;
+  try{if(localStorage.getItem(KEY)==="1"){n.remove();return;}}catch(e){}
+  var phone=window.matchMedia("(max-width:640px)"), expanded=false, base=0;
+  n.querySelector(".ott-wip__hide").addEventListener("click",function(){
+    n.remove();try{localStorage.setItem(KEY,"1")}catch(e){}
+  });
+  n.querySelector(".ott-wip__text").addEventListener("click",function(){
+    if(n.classList.contains("is-pill")){expanded=true;n.classList.remove("is-pill");place();}
+  });
+  function hits(r){
+    /* controls anywhere, plus links and text in the closing band and footer (so the copyright line stays readable) */
+    var els=document.querySelectorAll("a.btn,button,.btn,input:not([type=hidden]),select,textarea,[role=tab],a[href],"+
+      ".cta-band p,.cta-band h2,footer p,footer li,footer h2,footer h3,footer span,footer small"), i, b;
+    for(i=0;i<els.length;i++){
+      if(n.contains(els[i]))continue;
+      b=els[i].getBoundingClientRect();
+      if(!b.width||!b.height)continue;
+      if(b.right>r.left-4&&b.left<r.right+4&&b.bottom>r.top-4&&b.top<r.bottom+4)return true;
+    }
+    return false;
+  }
+  var raf=0;  /* a timer, not requestAnimationFrame: rAF stalls in background tabs and would leave raf set */
+  function place(){
+    if(!n.isConnected)return;
+    n.style.bottom="";n.style.top="";n.style.visibility="";
+    n.classList.toggle("is-pill",phone.matches&&!expanded);
+    if(!hits(n.getBoundingClientRect()))return;
+    if(!n.classList.contains("is-pill")){n.classList.add("is-pill");if(!hits(n.getBoundingClientRect()))return;}
+    /* still over a control: lift the pill a little; if nothing near the corner is clear (a list of links, a form),
+       step out of the way until the next scroll rather than cover it */
+    var start=phone.matches?8:16, y=start;
+    while(y<window.innerHeight*0.4){
+      y+=8;n.style.bottom=y+"px";
+      if(!hits(n.getBoundingClientRect()))return;
+    }
+    /* then try just under the sticky header (top-right) */
+    var hd=document.querySelector("header"), hb=hd?Math.max(0,hd.getBoundingClientRect().bottom):0, t=hb+8;
+    n.style.bottom="auto";
+    while(t<hb+8+window.innerHeight*0.25){
+      n.style.top=t+"px";
+      if(!hits(n.getBoundingClientRect()))return;
+      t+=8;
+    }
+    n.style.top="";n.style.bottom=start+"px";n.style.visibility="hidden";
+  }
+  var last=0;
+  function sched(){  /* run at once (at most every 80ms), plus one trailing run after scrolling stops */
+    var now=Date.now();
+    clearTimeout(raf);raf=0;
+    if(now-last>80){last=now;place();}
+    raf=setTimeout(function(){last=Date.now();place();},120);
+  }
+  addEventListener("scroll",sched,{passive:true});addEventListener("resize",sched);
+  if(phone.addEventListener)phone.addEventListener("change",function(){expanded=false;sched();});
+  addEventListener("load",sched);document.fonts&&document.fonts.ready.then(sched);
+  setTimeout(sched,700);setTimeout(sched,2000);
+  if(window.ResizeObserver)new ResizeObserver(sched).observe(document.body);
+  place();
+})();
+/* Test mode: a POST form that the page's own code didn't handle stops here (nothing is sent). */
+addEventListener("submit",function(e){
+  var f=e.target;
+  if(e.defaultPrevented||!f||(f.getAttribute("method")||"get").toLowerCase()!=="post")return;
+  e.preventDefault();
+  var m=f.querySelector(".ott-wip-sent");
+  if(!m){m=document.createElement("p");m.className="ott-wip-sent";m.setAttribute("role","status");
+    m.style.cssText="margin:12px 0 0;font:500 14px/1.45 Inter,system-ui,sans-serif;color:#1C212C";f.appendChild(m);}
+  m.textContent="Preview: this form is in test mode, so nothing was sent.";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* Insights pages only (loaded after css/ott-format.css): /insights and the /insights/* coming-soon pages. */
+
+/* vertical insight cards: byline above the Read more link */
+.card .byline { margin-top: var(--s-4); font-size: 15px; font-weight: 500; color: var(--ink); }
+.card .byline + .arrow-link { margin-top: 0; padding-top: var(--s-2); }
+.card p + .byline { margin-top: auto; padding-top: var(--s-4); }
+
+/* Transit-Time Index */
+.rel { align-items: start; }
+.rel .h2 { max-width: 20ch; }
+.rel__lead { margin-top: var(--gap-title); font-size: 19px; }
+.numbers-table { width: 100%; margin-top: var(--s-6); border-collapse: collapse; border: 1px solid var(--line-strong); background: #fff; font-size: 17px; }
+.numbers-table caption { caption-side: top; padding: 14px 18px; border: 1px solid var(--line-strong); border-top: 3px solid var(--green); border-bottom: 0; background: #fff; color: var(--ink); text-align: left;
+  font-size: 15px; font-weight: 600; letter-spacing: .01em; }
+.numbers-table thead th { padding: 10px 18px; background: var(--grey); text-align: left; font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--muted); }
+.numbers-table thead th:last-child, .numbers-table td { text-align: right; }
+.numbers-table tbody th { padding: 11px 18px; border-top: 1px solid var(--line); text-align: left; font-weight: 500; color: var(--ink); }
+.numbers-table td { padding: 11px 18px; border-top: 1px solid var(--line); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+.rel__dl { margin-top: var(--s-5); }
+.numbers-table thead th:last-child, .numbers-table td { width: 1%; white-space: nowrap; }   /* the % column shrinks to its figures; corridor names get the room */
+
+.chart-fig { margin: 0; padding: var(--s-5); border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; }
+.chart-fig__title { margin-bottom: var(--s-3); font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--green-deep); }
+.chart { display: block; font-family: var(--font); }
+.chart-fig__src { margin-top: 12px; font-size: 14px; color: var(--text); }
+@media (min-width: 961px) { .rel__chart { position: sticky; top: calc(var(--header-h) + var(--jump-h) + var(--s-5)); } }   /* chart + its download button */
+
+/* NYC guide */
+.nyc-rules { border-top-color: var(--line-strong); }
+.nyc-rules > * { border-color: var(--line-strong) !important; }
+.nyc-rules h3 { margin-bottom: var(--gap-small); }
+.nyc-note { margin-top: var(--s-5); font-size: 15px; color: var(--text); max-width: 70ch; }
+
+/* coming-soon pages: back link in the hero, short copy + two actions in a white band */
+.soon-hero .h1 { max-width: 18ch; }
+/* Nov 20 inner-pages pass: the lead and buttons moved into the photo hero; the body is three "in the meantime" cards */
+.soon-hero .hero__copy { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* ---------- Nov 20 inner-pages pass ---------- */
+/* hero: copy left, a Transit-Time Index panel right at 1024px+ (under the copy on smaller screens) */
+.ins-hero .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); align-items: center; }
+.ins-hero__copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+@media (min-width: 1024px) { .ins-hero .hero__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(40px, 4.4vw, 72px); } }
+.ix { border-color: #fff; }   /* white panel on forest, 3px green top (ott-format.css) */
+.ix__tag { font-size: 14px; font-weight: 600; color: var(--ink); }
+.ix__list { display: grid; padding: 4px 20px 8px; }
+.ix__list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: baseline; padding: 14px 0; }
+.ix__list li + li { border-top: 1px solid var(--line); }
+.ix__name { font-size: 16px; font-weight: 500; color: var(--ink); }
+.ix__val { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--green); }
+.ix__bar { grid-column: 1 / -1; height: 6px; background: var(--grey); border-radius: var(--radius); overflow: hidden; }
+.ix__bar i { display: block; height: 100%; background: var(--green); transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) { .js .ix__bar i { animation: ix-grow .9s cubic-bezier(.2, .7, .2, 1) .2s both; } }
+@keyframes ix-grow { from { transform: scaleX(0); } to { transform: none; } }
+.ix .panel__foot { background: #fff; }
+
+/* vertical insights head: short lead under the title */
+#vertical-insights .sec-head .lead { margin-top: var(--gap-title); }
+
+/* Transit-Time Index is the page's feature section (grey + 4px green top rule): white table and chart panels keep a #CDD1D7 edge */
+.section--feature .numbers-table thead th { background: #fff; border-bottom: 1px solid var(--line-strong); }
+
+/* NYC guide: section head with the white-glove photo on the right (pattern copied from home.css .photo-head) */
+.head-photo { aspect-ratio: 3 / 2; width: 100%; }
+@media (min-width: 1024px) {
+  .photo-head > .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(40px, 5vw, 80px); align-items: center; }
+  .photo-head .head-photo { grid-column: 2; grid-row: 1; }
+  .photo-head .sec-head { grid-column: 1; grid-row: 1; margin: 0; }
+  .photo-head > .container > :is(.ruled, .nyc-note) { grid-column: 1 / -1; }
+  .photo-head > .container > .ruled { margin-top: var(--head-gap); }
+}
+@media (max-width: 1023px) { .head-photo { margin-bottom: var(--s-6); } }
+
+/* coming-soon pages: "in the meantime" cards */
+.soon-more .h2 { max-width: 22ch; }

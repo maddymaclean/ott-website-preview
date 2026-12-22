@@ -1,0 +1,71 @@
+/* Track page only (loaded after css/ott-format.css). Crisp white form panel in the light hero, like the homepage quote card. */
+
+.track-box { width: 100%; max-width: 760px; margin-top: var(--s-6); padding: var(--s-5); background: #fff; border: 1px solid #fff; border-radius: var(--radius);
+  text-align: left; color: var(--ink); }
+.track-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; }
+.track-form .btn { min-height: 48px; padding-inline: 34px; }
+.track-box__note { margin-top: var(--s-4); font-size: 16px; color: var(--text); }
+.track-box__note a { color: var(--green); font-weight: 600; text-decoration-color: var(--green); text-underline-offset: 3px; }
+/* lookup result that ott-wire.js inserts next to the form on the live site */
+.track-box .ott-track-result { margin-top: var(--s-4); font-size: 16px; color: var(--ink); }
+@media (max-width: 560px) {
+  .track-box { padding: var(--s-4); margin-top: var(--s-5); }
+  .track-form { grid-template-columns: 1fr; }
+  .track-form .btn { width: 100%; }
+}
+
+/* PRO help: a plain disclosure with a chevron, closed by default */
+.pro-help { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.pro-help summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: var(--s-4) 0; cursor: pointer; list-style: none; }
+.pro-help summary::-webkit-details-marker { display: none; }
+.pro-help summary::after { content: ""; flex-shrink: 0; width: 10px; height: 10px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink);
+  transform: translateY(-3px) rotate(45deg); }
+.pro-help[open] summary::after { transform: translateY(3px) rotate(-135deg); }
+.pro-help p { padding: 0 0 var(--s-5); max-width: 62ch; }
+.track .statement a, .track-help .statement a { color: var(--green); white-space: nowrap; text-decoration-color: var(--green); text-underline-offset: 4px; }
+
+/* ---------- hero (Nov 20 inner-pages pass): form left, a sample tracking result right (1024px+), stacked below on phones ---------- */
+.track-hero .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); align-items: center; }
+.track-hero__copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+@media (min-width: 1024px) {
+  .track-hero .hero__inner { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); column-gap: clamp(40px, 4.4vw, 72px); }
+}
+.track-hero .tl { border-color: #fff; }   /* white panel on forest: 1px white edge, 3px green top (ott-format.css) */
+.tl__sample { padding: 1px 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: 14px; font-weight: 600; color: var(--ink); }
+.tl .panel__body { padding: var(--s-5); }
+.tl__top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px; padding-bottom: var(--s-4); border-bottom: 1px solid var(--line); }
+.tl__label { font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--ink); }
+.tl__pro { font-family: var(--display); font-size: 28px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--ink); }
+.tl__lane { margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.tl__badge { display: inline-block; padding: 3px 10px; border-radius: var(--radius); background: var(--green); color: #fff; font-size: 14px; font-weight: 500; line-height: 1.3; white-space: nowrap; }
+/* timeline: state left, a line joining the steps; done steps green, the current one rings (still for reduced motion) */
+.tl__time { display: grid; padding-top: 18px; }
+.tl__time li { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; padding: 0 0 14px 22px; }
+.tl__time li::before { content: ""; position: absolute; left: 1px; top: 7px; width: 8px; height: 8px; border: 1.5px solid var(--line-strong); border-radius: 50%; background: #fff; }
+.tl__time li::after { content: ""; position: absolute; left: 5px; top: 18px; bottom: -4px; border-left: 1px solid var(--line); }
+.tl__time li:last-child { padding-bottom: 0; }
+.tl__time li:last-child::after { content: none; }
+.tl__time li.is-done::before { border-color: var(--green); background: var(--green); }
+.tl__time li.is-done::after { left: 4px; border-left: 2px solid var(--green); }
+.tl__time li.is-now::before { border: 2px solid var(--green); background: #fff; animation: tl-pulse 2.4s ease-in-out infinite; }
+@keyframes tl-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(46, 125, 79, .35); } 50% { box-shadow: 0 0 0 6px rgba(46, 125, 79, 0); } }
+@media (prefers-reduced-motion: reduce) { .tl__time li.is-now::before { animation: none; } }
+.tl__state { font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--ink); }
+.tl__time :is(.is-done, .is-now) .tl__state { color: var(--green-deep); }
+.tl__time b { display: block; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.tl__time li > div > span { display: block; font-size: 15px; line-height: 1.45; color: var(--ink); }
+@media (max-width: 640px) {
+  .tl .panel__body { padding: 16px; }
+  .tl__pro { font-size: 23px; }
+  .tl__time li { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* ---------- tracking help row (white): copy centred against the photo; no strip under it ---------- */
+.track-help > .split__copy { display: flex; flex-direction: column; justify-content: center; padding-bottom: var(--section-pad); }
+.track-help > .split-photo { margin-bottom: var(--section-pad); }
+.track-help .pro-help { margin-top: var(--s-5); }   /* h2 -> the disclosure's top rule */
+.track-help .statement { margin-top: var(--s-6); }
+@media (max-width: 960px) {
+  .track-help > .split__copy { padding-bottom: var(--s-5); }
+  .track-help > .split-photo { margin-bottom: var(--section-pad); }
+}
