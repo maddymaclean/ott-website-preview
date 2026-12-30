@@ -163,7 +163,7 @@
    (Before launch also add the small inline <head> snippet written out at the top of css/dark-mode.css, so the theme is set
    before first paint on slow connections; this deferred script sets it right after the HTML is parsed.) ---- */
 (function () {
-  var AUTO_DARK = false;   /* <- the one-line switch: true = follow the visitor's system dark/light setting */
+  var AUTO_DARK = true;     /* <- the one-line switch: true = follow the visitor's system dark/light setting */
   var KEY = "ott-theme", root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
   var q = new URLSearchParams(location.search), embed = q.get("embed") === "1", ok = /^(dark|light|auto)$/;
   var store = { get: function () { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } },
