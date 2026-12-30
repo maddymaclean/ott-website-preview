@@ -1,0 +1,231 @@
+/* =====================================================================================================
+   On Time Trucking: DARK MODE TRY-OUT (Helper D, Dec 30, 2026). Not on by default.
+   Loaded by the @import at the top of ott-format.css; does NOTHING unless js/ott-format.js puts data-theme="dark" on <html>.
+   How it turns on (see the "Dark mode try-out" block at the end of js/ott-format.js):
+     - ?theme=dark / ?theme=light / ?theme=auto on any page (remembered for the browser tab's session),
+     - the bottom-right "Try-out: Light / Dark / Auto" switcher (shown once a theme was asked for; ?switcher=0 hides it),
+     - going live: set AUTO_DARK = true at the top of that block, and the site follows the visitor's system setting.
+   Before launch (page edits, one line each in every page <head>, best via partials/tools):
+     <meta name="color-scheme" content="light dark">
+     <script>try{var AUTO=true,t=new URLSearchParams(location.search).get("theme")||sessionStorage.getItem("ott-theme");
+       if(t==="dark"||((t==="auto"||(!t&&AUTO))&&matchMedia("(prefers-color-scheme: dark)").matches))
+       document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+     (AUTO=true matches AUTO_DARK = true at launch; sets the theme before first paint; js/ott-format.js still owns the switcher and live system changes. Measured locally the
+     deferred script already sets it before first paint, so this only matters on slow connections.)
+   Every rule is scoped `html[data-theme="dark"]:not(#_)`. The :not(#_) adds id-level weight, so these rules beat the page
+   sheets (css/<page>.css load after this file) without !important, and keep working while page copy changes.
+   Wrapped in @media screen so printing (BoL, qualification packet, posts) stays light.
+   Palette (Maddy's taste rules): neutral near-black / charcoal surfaces, never navy or slate; near-white text;
+   OTT green stays visible (#4CB27A labels/rules/figures, #8FD3A8 small green text and links); green FILLS stay #2E7D4F with
+   white text; the closing band stays solid #2E7D4F; heroes stay forest, a touch deeper (#143F29).
+   ===================================================================================================== */
+
+/* ---------- the try-out switcher (both themes; only rendered when asked for) ---------- */
+.dm-switch { position: fixed; right: 16px; bottom: 16px; z-index: 90; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 12px;
+  background: #fff; color: #1C212C; border: 1px solid #CDD1D7; border-top: 3px solid #2E7D4F; border-radius: 2px;
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .35); font: 600 14px/1.2 "Inter", system-ui, sans-serif; }
+.dm-switch__label { margin-right: 4px; }
+.dm-switch { flex-wrap: wrap; max-width: calc(100vw - 32px); }
+.dm-switch__label--lv { margin-left: 8px; }
+.dm-switch button { min-height: 32px; padding: 4px 10px; border: 1px solid #CDD1D7; border-radius: 2px; background: #fff; color: #1C212C;
+  font: 500 14px/1.2 "Inter", system-ui, sans-serif; cursor: pointer; }
+.dm-switch button[aria-pressed="true"] { background: #2E7D4F; border-color: #2E7D4F; color: #fff; font-weight: 600; }
+.dm-switch button:focus-visible { outline: 2px solid #2E7D4F; outline-offset: 2px; }
+@media (max-width: 480px) { .dm-switch { right: 8px; bottom: 8px; left: 8px; justify-content: center; } }
+@media print { .dm-switch { display: none; } }
+html[data-theme="dark"] .dm-switch { background: #1E2127; color: #F3F5F7; border-color: #454B55; border-top-color: #4CB27A; }
+html[data-theme="dark"] .dm-switch button { background: transparent; color: #F3F5F7; border-color: #454B55; }
+html[data-theme="dark"] .dm-switch button[aria-pressed="true"] { background: #2E7D4F; border-color: #2E7D4F; color: #fff; }
+html[data-theme="dark"] .dm-switch button:focus-visible { outline-color: #8FD3A8; }
+
+@media screen {
+
+/* ---------- 1. tokens: the light tokens re-pointed, plus a few dark-only ones ---------- */
+html[data-theme="dark"]:not(#_) {
+  color-scheme: dark;                 /* dark scrollbars, date pickers, autofill */
+  --ink: #F3F5F7;                     /* headings and strong text (17.4:1 on --dm-bg) */
+  --text: #E6E9ED;                    /* body text, near-white (15.6:1); hierarchy by size/weight, never grey */
+  --muted: #E6E9ED;
+  --muted-dark: rgba(255, 255, 255, .88);
+  --navy: #0F1115;                    /* footer (Maddy's approved near-black) */
+  --green: #4CB27A;                   /* labels, 01/02, rules, figures, markers (7.0:1 on --dm-bg) */
+  --green-hover: #8FD3A8;             /* link hover */
+  --green-deep: #8FD3A8;              /* small green text, links, panel heads (10.9:1 on --dm-bg) */
+  --green-on-dark: #4CB27A;
+  --green-pale: #16261D;              /* the old pale-green surfaces become a deep green tint */
+  --green-fill: #2E7D4F;              /* NEW: every green fill that carries white text (5.05:1) */
+  --green-fill-hover: #25663F;
+  --grey: #181B20;                    /* grey sections, grey panels */
+  --line: #2B2F36;                    /* 1px rules */
+  --line-strong: #454B55;             /* panel and field edges */
+  --line-dark: rgba(255, 255, 255, .12);
+  --band: #2E7D4F;                    /* closing band: solid OTT green, unchanged */
+  --forest: #143F29;                  /* heroes: OTT forest, a touch deeper so it doesn't glare on dark (light: #184A30) */
+  --on-forest-tint: #8FD3A8;
+  --white: #121418;
+  --box-edge: #2B2F36;                /* services facts boxes */
+  --box-shadow: none;
+  --dm-bg: #121418;                   /* "white" sections */
+  --dm-bg-2: #181B20;                 /* "grey" sections */
+  --dm-surface: #1E2127;              /* cards and panels (one step lighter than the section) */
+  --dm-surface-2: #252930;            /* small chips and controls inside panels */
+  --dm-field: #0F1115;                /* form fields (one step darker, so they read as wells) */
+  --dm-field-edge: #5A616C;           /* field edges (3.0:1 on a panel) */
+  --dm-code: #0B0C0F;                 /* API code blocks */
+  background: var(--dm-bg);
+}
+/* Darkness levels (Dec 30, Maddy: "might be too dark"). ?dmlevel=deep (default above) | medium | soft, or the switcher's Darkness row.
+   All neutral charcoal greys (no blue tint). Contrast on the lightest surface of each: medium text 9.8:1, green 4.9:1; soft text 8.1:1, green 4.8:1. */
+html[data-theme="dark"]:not(#_)[data-dm-level="medium"] {
+  --dm-bg: #1C1F24; --white: #1C1F24; --dm-bg-2: #23272D; --grey: #23272D; --dm-surface: #2A2E35; --dm-surface-2: #32373F;
+  --dm-field: #17191D; --line: #363B43; --box-edge: #363B43; --line-strong: #50565F; --dm-field-edge: #6A717C; --navy: #16181C;
+  --green: #55B982; --green-on-dark: #55B982; --green-pale: #1F3026; --dm-code: #121417;
+}
+html[data-theme="dark"]:not(#_)[data-dm-level="soft"] {
+  --dm-bg: #26292E; --white: #26292E; --dm-bg-2: #2E3237; --grey: #2E3237; --dm-surface: #363A40; --dm-surface-2: #3F444B;
+  --dm-field: #1F2226; --line: #42464D; --box-edge: #42464D; --line-strong: #5C626B; --dm-field-edge: #767D88; --navy: #1E2024;
+  --green: #66C891; --green-on-dark: #66C891; --green-pale: #27392E; --dm-code: #18191C;
+}
+html[data-theme="dark"]:not(#_)[data-dm-hero="forest"] { --forest: #184A30; }   /* ?dmhero=forest keeps the exact light-mode forest */
+html[data-theme="dark"]:not(#_) body { background: var(--dm-bg); color: var(--text); }
+
+/* ---------- 2. section surfaces ---------- */
+html[data-theme="dark"]:not(#_) :is(.section, .split, .home-hero, .cred-strip, .read-body, .xc-row, .api-status, .numbers, .jump-bar) { background: var(--dm-bg); }
+html[data-theme="dark"]:not(#_) :is(.section--grey, .split--grey, .xc-row--grey, .section--feature) { background: var(--dm-bg-2); }
+html[data-theme="dark"]:not(#_) .home-hero { border-bottom-color: var(--line); }
+
+/* ---------- 3. menu bar, dropdowns, phone menu ---------- */
+html[data-theme="dark"]:not(#_) .site-header { background: var(--dm-bg); border-bottom-color: var(--line); }
+html[data-theme="dark"]:not(#_) .brand img { content: url("data:image/png;base64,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"); }   /* the van logo, navy parts recolored near-white, green check kept */
+html[data-theme="dark"]:not(#_) .dd { background: var(--dm-surface); border-color: var(--line-strong); }
+html[data-theme="dark"]:not(#_) .dd__card { background: var(--green-fill); color: #fff; }
+html[data-theme="dark"]:not(#_) .dd__card .pill { background: #fff; color: #1F5C3A; }
+html[data-theme="dark"]:not(#_) .dd__card .pill:hover { background: #EEF6F1; }
+html[data-theme="dark"]:not(#_) .menu-btn { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+@media (max-width: 1179px) { html[data-theme="dark"]:not(#_) .nav { background: var(--dm-bg); border-top-color: var(--line); } html[data-theme="dark"]:not(#_) .dd { background: transparent; } }
+html[data-theme="dark"]:not(#_) .skip-link { background: var(--dm-surface); color: var(--ink); border-color: var(--ink); }
+
+/* ---------- 4. buttons: green fills keep white text; white buttons keep green text ---------- */
+html[data-theme="dark"]:not(#_) .btn--green { background: var(--green-fill); border-color: var(--green-fill); color: #fff; }
+html[data-theme="dark"]:not(#_) .btn--green:hover, html[data-theme="dark"]:not(#_) .hx-bookbtn.is-pressed { background: var(--green-fill-hover); border-color: var(--green-fill-hover); color: #fff; }
+html[data-theme="dark"]:not(#_) .btn--outline { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+html[data-theme="dark"]:not(#_) .btn--outline:hover { border-color: var(--green); color: var(--green-deep); }
+html[data-theme="dark"]:not(#_) .btn--white { background: #fff; color: #1F5C3A; border-color: #fff; }
+html[data-theme="dark"]:not(#_) .btn--white:hover { background: #EEF6F1; border-color: #EEF6F1; }
+html[data-theme="dark"]:not(#_) .btn--on-green:hover { background: var(--green-fill-hover); }
+html[data-theme="dark"]:not(#_) .hero .btn-row > .btn--green { background: #fff; color: var(--forest); border-color: #fff; }
+html[data-theme="dark"]:not(#_) .hero .btn-row > .btn--green:hover { background: #E3F1E8; border-color: #E3F1E8; }
+html[data-theme="dark"]:not(#_) .hero .btn-row > .btn--outline:hover, html[data-theme="dark"]:not(#_) .api-ai-copy:hover { background: rgba(255, 255, 255, .1); border-color: #fff; color: #fff; }
+
+/* ---------- 5. cards and panels: one step lighter than the section; green top rules stay ---------- */
+html[data-theme="dark"]:not(#_) :is(.card, .panel, .form-box, .cal, .quote-box, .pp, .rmap, .rmap-toast, .track-box, .docs, .company, .chart-fig, .dir, .flow, .facts,
+  .table-wrap, .qcall, .cred li, .sheet, .tracker__step, .role, .tti, .post-card, .keypoints, .prose-long--legal > .intro, .lanes, .edi-sets, .numbers-table,
+  .numbers-table caption, .tool-card, .tool-card.cal, .bol-doc__sheet, .contact-form, .dc-table-wrap, .read-toc-m, .api-toc-mobile,
+  .signup__summary, .cs-test, .section--feature .frame, .perf-figs .frame, .xc-facts, .xc-row--grey .xc-facts,
+  .section--grey .tool-card) { background-color: var(--dm-surface); }
+html[data-theme="dark"]:not(#_) :is(.cs-test, .track-box) { border-color: var(--line-strong); }
+html[data-theme="dark"]:not(#_) :is(.api-demo .panel__foot, .csp .panel__foot, .ix .panel__foot, .int-panel .panel__foot) { background: var(--dm-surface); }
+html[data-theme="dark"]:not(#_) .panel__foot { background: var(--dm-bg-2); }
+html[data-theme="dark"]:not(#_) :is(.prose-long .keypoints, .prose-long--legal > .intro, .post-card) { border-color: var(--line-strong); border-top-color: var(--green); }
+/* panels inside a forest hero: dark panel with a soft white edge (light mode: white panel, white edge) */
+html[data-theme="dark"]:not(#_) .hero :is(.quote-box, .pp, .rmap, .track-box, .panel, .form-box, .api-demo) { border-color: rgba(255, 255, 255, .22); }
+/* homepage hero cards: the soft shadow is an on-white effect; on dark a crisp edge does the job */
+html[data-theme="dark"]:not(#_) .home-hero :is(.quote-box, .pp, .rmap) { border-color: var(--line-strong); box-shadow: none; }
+/* Homepage portal + map "window" (Dec 30, Maddy: the portal "blends in too much" on dark). One step lighter than the cards,
+   a light edge, the green top rule, and a soft drop shadow so it reads as a product screen above the page. Scoped token
+   overrides, so every inner piece (bar, tabs, fields, chips) lifts with it. */
+html[data-theme="dark"]:not(#_) .home-hero :is(.pp, .rmap) {
+  --dm-surface: #262A31; --dm-surface-2: #2E3239; --dm-bg: #262A31; --dm-bg-2: #2A2E35; --dm-field: #1A1D22; --line: #3A3F48; --line-strong: #555B65;
+  background-color: var(--dm-surface); border: 1px solid rgba(255, 255, 255, .2); border-top: 3px solid var(--green);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 28px 56px -28px rgba(0, 0, 0, .85); }
+html[data-theme="dark"]:not(#_)[data-dm-level="medium"] .home-hero :is(.pp, .rmap) {
+  --dm-surface: #363B43; --dm-surface-2: #3D424A; --dm-bg: #363B43; --dm-bg-2: #393E46; --dm-field: #25292E; --line: #4A5059; --line-strong: #666D77;
+  --green: #5CBF88; --green-on-dark: #5CBF88; border-color: rgba(255, 255, 255, .26); border-top-color: var(--green); }
+html[data-theme="dark"]:not(#_)[data-dm-level="soft"] .home-hero :is(.pp, .rmap) {
+  --dm-surface: #383C43; --dm-surface-2: #40454D; --dm-bg: #383C43; --dm-bg-2: #3C4148; --dm-field: #2A2D32; --line: #4C525B; --line-strong: #686F79;
+  --green: #72CF9B; --green-on-dark: #72CF9B; }
+/* Dec 30 (Maddy: the portal should be DARKER than the page, not lighter): in dark mode the homepage PORTAL is a recessed
+   screen one to two steps darker than the page, with a light edge and the green top rule so it still reads as a window.
+   The Tri-state network map matches it (Maddy: "Sample routes should also be dark"). */
+html[data-theme="dark"]:not(#_) .home-hero :is(.pp, .rmap) {
+  --dm-surface: #0B0C0F; --dm-surface-2: #131519; --dm-bg: #0B0C0F; --dm-bg-2: #101215; --dm-field: #08090B; --line: #2A2E35; --line-strong: #464C56;
+  background-color: var(--dm-surface); border: 1px solid rgba(255, 255, 255, .22); border-top: 3px solid var(--green);
+  box-shadow: 0 28px 56px -28px rgba(0, 0, 0, .9); }
+html[data-theme="dark"]:not(#_)[data-dm-level="medium"] .home-hero :is(.pp, .rmap) {
+  --dm-surface: #0E1013; --dm-surface-2: #17191D; --dm-bg: #0E1013; --dm-bg-2: #131518; --dm-field: #090A0C; --line: #2F333A; --line-strong: #4C525C; }
+html[data-theme="dark"]:not(#_)[data-dm-level="soft"] .home-hero :is(.pp, .rmap) {
+  --dm-surface: #181A1E; --dm-surface-2: #212429; --dm-bg: #181A1E; --dm-bg-2: #1C1F23; --dm-field: #121417; --line: #363A41; --line-strong: #555B65; }
+
+/* the green top rule on every crisp panel (re-stated after the edge colors above) */
+html[data-theme="dark"]:not(#_) :is(.panel, .quote-box, .form-box, .cal, .track-box, .docs, .pp, .company, .chart-fig, .dir, .flow, .api-doc .facts, .table-wrap,
+  .api-cta, .qcall, .dc-result, .tool-card.cal, .section--feature .frame) { border-top-color: var(--green); }
+html[data-theme="dark"]:not(#_) :is(.card, .card.card) { border-top-color: var(--green); }
+
+/* small chips and controls that were white */
+html[data-theme="dark"]:not(#_) :is(.pp__sample, .pp-badge--paid, .pp-dl, .hx-toggle, .hx-input, .method, .api-doc .scope__code, .tracker__badge, .pw-rules__state,
+  .qcount, .bol-doc__tag, .cal__nav, .note :not(pre) > code, .dir :not(pre) > code) { background: var(--dm-surface-2); }
+html[data-theme="dark"]:not(#_) .api-cta code { background: var(--dm-surface-2) !important; }   /* api.css forces #fff with !important */
+html[data-theme="dark"]:not(#_) :is(.pp-dl, .hx-toggle, .cal__nav):hover { border-color: var(--ink); }
+/* green fills with white text */
+html[data-theme="dark"]:not(#_) :is(.pp-badge--now, .hx-check, .rmap-toast__check, .hx-paid, .tl__badge) { background: var(--green-fill); border-color: var(--green-fill); color: #fff; }
+/* timeline dots: hollow dots take their panel's surface */
+html[data-theme="dark"]:not(#_) .pp-time li::before, html[data-theme="dark"]:not(#_) .csp-time li::before, html[data-theme="dark"]:not(#_) .tl__time li::before, html[data-theme="dark"]:not(#_) .hx-time .hx-dot, html[data-theme="dark"]:not(#_) .qsum__status::before,
+html[data-theme="dark"]:not(#_) .pp-time li.is-now::before, html[data-theme="dark"]:not(#_) .tl__time li.is-now::before { background: var(--dm-surface); }
+html[data-theme="dark"]:not(#_) .pp-time li.is-done::before, html[data-theme="dark"]:not(#_) .csp-time li.is-done::before, html[data-theme="dark"]:not(#_) .tl__time li.is-done::before { background: var(--green); }
+html[data-theme="dark"]:not(#_) .qsum.is-ready .qsum__status::before { background: var(--green); }
+
+/* homepage quote card (Maddy's q3 pick, Dec 30: pale green card) -> a deep green-tinted card on dark, same 4px green top rule */
+html[data-theme="dark"]:not(#_) .home-hero .quote-box { background-color: var(--green-pale); border-color: #2C4A38; border-top-color: var(--green); }
+html[data-theme="dark"]:not(#_) .home-hero .quote-box__title::after { background: var(--green-fill); color: #fff; }   /* "Instant rate" tag: white on #2E7D4F */
+html[data-theme="dark"]:not(#_) .home-hero .qstart__foot { border-top-color: #2C4A38; }
+
+/* ---------- 6. forms ---------- */
+html[data-theme="dark"]:not(#_) :is(.input, .field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), .field textarea, .acc-dd > summary,
+  input:is([type="text"], [type="email"], [type="tel"], [type="number"], [type="search"], [type="password"], [type="url"], [type="date"], :not([type])),
+  textarea) { background-color: var(--dm-field); color: var(--ink); border-color: var(--dm-field-edge); }
+html[data-theme="dark"]:not(#_) :is(.field select, select) { background: var(--dm-field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23E6E9ED' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center;
+  color: var(--ink); border-color: var(--dm-field-edge); }
+html[data-theme="dark"]:not(#_) :is(input, textarea)::placeholder { color: rgba(255, 255, 255, .55); }
+html[data-theme="dark"]:not(#_) .field :is(input, select, textarea):focus { outline-color: var(--green); border-color: var(--green); }
+html[data-theme="dark"]:not(#_) .newsletter input[type="email"] { background: transparent; border-color: rgba(255, 255, 255, .3); }
+html[data-theme="dark"]:not(#_) input:-webkit-autofill { -webkit-text-fill-color: var(--ink); box-shadow: 0 0 0 40px var(--dm-field) inset; }
+html[data-theme="dark"]:not(#_) :focus-visible { outline-color: var(--green-deep); }
+html[data-theme="dark"]:not(#_) :is(.cta-band, .site-footer, .code, .hero, .dd__card) :focus-visible { outline-color: #fff; }
+
+/* ---------- 7. holiday calendar ---------- */
+html[data-theme="dark"]:not(#_) .cal__day { background: transparent; color: var(--ink); }
+html[data-theme="dark"]:not(#_) .cal__day.is-closed { background: var(--green-pale); color: var(--green-deep); }
+html[data-theme="dark"]:not(#_) .cal__day.is-closed.is-today { box-shadow: inset 0 0 0 2px var(--green), inset 0 0 0 4px var(--dm-surface); }
+html[data-theme="dark"]:not(#_) .sw--today { background: var(--dm-surface); }
+
+/* ---------- 8. homepage route map (SVG) ---------- */
+html[data-theme="dark"]:not(#_) .rmap__svg .m-land { fill: #1A1E23; }
+html[data-theme="dark"]:not(#_) .rmap__svg .m-water { fill: #0C0E11; }   /* water one step darker than land, neutral (no blue) */
+html[data-theme="dark"]:not(#_) .rmap__svg .m-river { stroke: #0C0E11; }
+html[data-theme="dark"]:not(#_) .rmap__svg .m-line { stroke: #3A3F48; }
+html[data-theme="dark"]:not(#_) .rmap__svg :is(.m-dot, .hx-truck) { fill: var(--green); stroke: var(--dm-surface); }
+html[data-theme="dark"]:not(#_) .rmap__svg .m-hub { fill: var(--green); }
+html[data-theme="dark"]:not(#_) .rmap__svg .m-stop { fill: var(--dm-surface); }
+html[data-theme="dark"]:not(#_) .rmap.hx-live .m-stop.hx-reached { fill: var(--green); }
+html[data-theme="dark"]:not(#_) .rmap__svg :is(.m-state, .m-city) { fill: #E6E9ED; }
+html[data-theme="dark"]:not(#_) .rmap__svg .m-city { stroke: #1A1E23; }
+html[data-theme="dark"]:not(#_) .hx-cursor__dot { background: rgba(255, 255, 255, .25); box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .6), 0 2px 6px rgba(0, 0, 0, .4); }
+
+/* ---------- 9. API code blocks and docs ---------- */
+html[data-theme="dark"]:not(#_) .code { background: var(--dm-code); border: 1px solid var(--line); }
+html[data-theme="dark"]:not(#_) .api-demo .code, html[data-theme="dark"]:not(#_) .api-demo__code { border: 0; }
+
+/* ---------- 10. closing band (solid OTT green, unchanged) and footer (near-black #0F1115) ---------- */
+html[data-theme="dark"]:not(#_) .cta-band { background: var(--band); color: #fff; }
+html[data-theme="dark"]:not(#_) .site-footer { background: var(--navy); }
+
+/* ---------- 11. photos: a touch dimmer so they don't glare on dark (never inverted) ---------- */
+html[data-theme="dark"]:not(#_) .photo img { filter: brightness(.9); }
+html[data-theme="dark"]:not(#_)[data-dm-photos="full"] .photo img { filter: none; }   /* ?dmphotos=full: compare undimmed */
+html[data-theme="dark"]:not(#_) .photo { background: var(--dm-surface); }
+
+/* ---------- 12. other helpers' light try-out switchers (e.g. the homepage quote-form ?x= switcher) stay light islands ---------- */
+html[data-theme="dark"]:not(#_) :is(.qx-switch, .x-switch, .xc-switch) { color-scheme: light; --ink: #1C212C; --text: #1C212C; --muted: #1C212C; --green: #2E7D4F; --green-deep: #1F5C3A;
+  --green-hover: #25663F; --green-pale: #EEF6F1; --grey: #F5F6F7; --line: #E4E6EA; --line-strong: #CDD1D7; }
+
+}  /* @media screen */

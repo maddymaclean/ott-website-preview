@@ -268,3 +268,36 @@
 .ruled.xc-ruled > *, .ruled.xc-ruled > *:nth-child(n) { padding-bottom: var(--s-5); }
 .xc-ruled .arrow-link { padding-top: var(--s-4); }
 .xc-cards .card > p:not(.xc-vfig) { font-size: 16px; line-height: 1.5; }
+
+
+/* ---------- HOMEPAGE QUOTE CARD (Dec 30, 2026, Maddy picked try-out q3 "pale green"): pale green card, 4px green top rule,
+   green "Instant rate" tag, green labels, full-width green button. Contrast: white on #2E7D4F 5.05:1, #1F5C3A on #EEF6F1 7.2:1,
+   navy on #EEF6F1 14.7:1. ---------- */
+.home-hero .quote-box__title { font-family: var(--display); font-size: 21px; font-weight: 600; letter-spacing: 0; line-height: 1.25; }
+.home-hero .field label { font-weight: 600; }
+.home-hero .qstart__go .btn { font-size: 17px; font-weight: 600; }
+
+
+
+/* pale green card, 4px green top rule, green "Instant rate" tag, green labels, full-width green button */
+.home-hero .quote-box { background: var(--green-pale); border: 1px solid #CDE3D6; }
+html body .home-hero .quote-box { border-top: 4px solid var(--green); }   /* beats ott-format.css's sitewide 3px panel rule (html :is(... .tool-card.cal)) */
+.home-hero .quote-box__title { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 20px 0; border-bottom: 0; background: transparent; color: var(--ink); }
+.home-hero .quote-box__title::after { content: "Instant rate"; flex: 0 0 auto; padding: 3px 10px; border-radius: var(--radius);
+  background: var(--green); color: #fff; font-family: var(--font); font-size: 14px; font-weight: 600; letter-spacing: .01em; line-height: 1.4; }
+.home-hero .quote-box .field label { color: var(--green-deep); }
+.home-hero .quote-box .field input { border-color: #B9D6C5; }
+.home-hero .qstart__foot { border-top-color: #CDE3D6; background: transparent; }
+.home-hero .qstart__foot a b { color: var(--green-deep); }   /* 7.2:1 on the pale card (green is 4.59) */
+.home-hero .qstart__foot > span { display: none; }   /* the "Instant rate" tag already says it */
+
+/* the button gets its own full-width row under the three fields */
+.home-hero .qstart { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(76px, 112px); }
+.home-hero .qstart__go { grid-column: 1 / -1; padding-top: 2px; }
+.home-hero .qstart__go .btn { min-height: 54px; height: 54px; font-size: 18px; }
+@media (max-width: 480px) {
+  .home-hero .qstart { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .home-hero .qstart__pallets { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) { .home-hero .quote-box__title { font-size: 20px; } }

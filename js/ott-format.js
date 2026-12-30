@@ -151,3 +151,63 @@
   root.querySelector("[data-cal-next]").addEventListener("click", function () { view.setMonth(view.getMonth() + 1); render(); });
   render();
 })();
+
+
+/* ---- Dark mode TRY-OUT (Dec 30, 2026; styles in css/dark-mode.css, pulled in by the @import at the top of ott-format.css).
+   NOW: the site stays light unless someone asks: ?theme=dark, ?theme=light, or ?theme=auto (= follow the system setting) on
+   any page. The choice is remembered for the browser tab's session, and a small bottom-right switcher
+   "Try-out: Light / Dark / Auto" appears (?switcher=0 hides it; ?embed=1 = no switcher and nothing remembered, used by
+   /dark-mode-tryout.html). Extra compare params: ?dmhero=forest (exact light-mode forest hero), ?dmphotos=full (no photo dimming).
+   TURNING IT ON FOR REAL = ONE LINE: set AUTO_DARK below to true. Visitors then follow prefers-color-scheme (live, if they
+   switch their system theme), the switcher stays hidden unless a ?theme= param is used, and ?theme=light|dark still forces.
+   (Before launch also add the small inline <head> snippet written out at the top of css/dark-mode.css, so the theme is set
+   before first paint on slow connections; this deferred script sets it right after the HTML is parsed.) ---- */
+(function () {
+  var AUTO_DARK = false;   /* <- the one-line switch: true = follow the visitor's system dark/light setting */
+  var KEY = "ott-theme", root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
+  var q = new URLSearchParams(location.search), embed = q.get("embed") === "1", ok = /^(dark|light|auto)$/;
+  var store = { get: function () { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } },
+                set: function (v) { if (!embed) try { sessionStorage.setItem(KEY, v); } catch (e) {} } };
+  var p = (q.get("theme") || "").toLowerCase(), choice = ok.test(p) ? p : store.get();
+  if (!ok.test(choice || "")) choice = null;
+  if (ok.test(p)) store.set(p);
+  /* darkness level try-out: ?dmlevel=deep|medium|soft, remembered for the session; the switcher's Darkness row sets it too */
+  var LKEY = "ott-dm-level", lv = (q.get("dmlevel") || "").toLowerCase(), lok = /^(deep|medium|soft)$/;
+  if (lok.test(lv)) { if (!embed) try { sessionStorage.setItem(LKEY, lv); } catch (e) {} }
+  else { try { lv = sessionStorage.getItem(LKEY) || ""; } catch (e) { lv = ""; } if (embed || !lok.test(lv)) lv = "medium"; }   /* Maddy picked Medium (Dec 30) */
+  function setLevel(v) { lv = v; if (v === "deep") root.removeAttribute("data-dm-level"); else root.setAttribute("data-dm-level", v); }
+  setLevel(lv);
+  if (q.get("dmhero") === "forest") root.setAttribute("data-dm-hero", "forest");
+  if (q.get("dmphotos") === "full") root.setAttribute("data-dm-photos", "full");
+  function mode() { var c = choice || (AUTO_DARK ? "auto" : null); if (c === "auto") return mq.matches ? "dark" : "light"; return c; }
+  function apply() {
+    var m = mode();
+    if (m) root.setAttribute("data-theme", m); else root.removeAttribute("data-theme");   /* no choice + AUTO_DARK off = today's page, untouched */
+    if (sw) [].forEach.call(sw.querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lv ? b.dataset.lv === lv : b.value === (choice || "auto")));
+      if (b.dataset.lv) b.hidden = m !== "dark";   /* Darkness only matters while dark is showing */
+    });
+    if (sw) sw.querySelector(".dm-switch__label--lv").hidden = m !== "dark";
+  }
+  var onChange = function () { if (!choice || choice === "auto") apply(); };
+  if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
+  var sw = null;
+  if (choice && !embed && q.get("switcher") !== "0") {
+    sw = document.createElement("div"); sw.className = "dm-switch"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Dark mode try-out");
+    sw.innerHTML = '<span class="dm-switch__label">Try-out:</span>' +
+      '<button type="button" value="light">Light</button><button type="button" value="dark">Dark</button><button type="button" value="auto">Auto</button>' +
+      '<span class="dm-switch__label dm-switch__label--lv">Darkness:</span>' +
+      '<button type="button" data-lv="deep">Deep</button><button type="button" data-lv="medium">Medium</button><button type="button" data-lv="soft">Soft</button>';
+    sw.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.lv) {
+        setLevel(b.dataset.lv); try { sessionStorage.setItem(LKEY, lv); } catch (e2) {} apply();
+        var u2 = new URL(location.href); u2.searchParams.set("dmlevel", lv); history.replaceState(history.state, "", u2); return;
+      }
+      choice = b.value; store.set(choice); apply();
+      var u = new URL(location.href); u.searchParams.set("theme", choice); history.replaceState(history.state, "", u);
+    });
+    document.body.appendChild(sw);
+  }
+  apply();
+})();

@@ -20,6 +20,10 @@
      (About) and her approved Higgsfield AI set in /img/photos/ (section 22); no garbled text or fake logos in any image.
    ===================================================================================================== */
 
+/* Dark mode TRY-OUT (Dec 30, 2026): every rule in dark-mode.css is scoped to html[data-theme="dark"], so light pages are
+   unchanged. The theme is set by the "Dark mode try-out" block at the end of js/ott-format.js (?theme=dark|light|auto). */
+@import url("/ott-website-preview/css/dark-mode.css?v=1");
+
 /* ---------- fonts (self-hosted, SIL OFL 1.1, licenses next to the files under /fonts/) ---------- */
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/ott-website-preview/fonts/inter/inter-var-latin.woff2) format("woff2"); }
 @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/ott-website-preview/fonts/inter/intertight-var-latin.woff2) format("woff2"); }
